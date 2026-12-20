@@ -5,6 +5,7 @@
 import { scoreInt8 } from './int8';
 import { quantizeBinary, scoreBinary } from './binary';
 import { scorePQ } from './pq';
+import { scoreTurbo } from './turbo';
 import type { Mode } from './memory';
 import type { QuantIndex } from './index';
 import { dot, topK } from '../lib/vec';
@@ -34,6 +35,8 @@ export function scoreAll(query: Float32Array, mode: Mode, index: QuantIndex): Fl
       return scoreBinary(quantizeBinary(query), index.binary.codes, count, dim);
     case 'pq':
       return scorePQ(query, index.pq.codes, count, index.pq.codebook);
+    case 'turbo':
+      return scoreTurbo(query, index.turbo.store, index.turbo.model);
   }
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Dataset } from './data';
 import type { QuantIndex } from '../quant';
 import { DIM } from './model-config';
+import type { TurboSettings } from '../quant/turbo';
 
 export type IndexState =
   | { state: 'waiting' }
@@ -10,7 +11,8 @@ export type IndexState =
   | { state: 'error'; message: string };
 
 /** Build the quantized indexes in a worker once the dataset has loaded. */
-export function useIndex(data: Dataset | null): IndexState {
+/** Rebuilt when TurboQuant settings change; the previous index stays usable meanwhile. */
+export function useIndex(data: Dataset | null, turbo: TurboSettings): IndexState {
   const [s, setS] = useState<IndexState>({ state: 'waiting' });
   useEffect(() => {
     if (!data) return;
@@ -22,9 +24,9 @@ export function useIndex(data: Dataset | null): IndexState {
     };
     w.onerror = (e) => setS({ state: 'error', message: e.message });
     // Copy, so the dataset stays usable on this thread.
-    w.postMessage({ vectors: data.vectors.slice(), count: data.count, dim: DIM, pq: data.pqCentroids?.slice() });
+    w.postMessage({ vectors: data.vectors.slice(), count: data.count, dim: DIM, pq: data.pqCentroids?.slice(), turbo });
     return () => w.terminate();
-  }, [data]);
+  }, [data, turbo]);
   // Once data exists but the worker hasn't answered yet, we are building.
   return data && s.state === 'waiting' ? { state: 'building' } : s;
 }

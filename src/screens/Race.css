@@ -19,10 +19,11 @@
 
 /* ───────── Lanes ───────── */
 .race-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
   /* break out of the 1060px column so four lanes have room */
   width: min(1320px, calc(100vw - 40px)); margin-left: 50%; transform: translateX(-50%);
 }
+@media (max-width: 1240px) { .race-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1000px) { .race-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; margin-left: 0; transform: none; } }
 @media (max-width: 600px) {
   /* Phones: swipe sideways between lanes */

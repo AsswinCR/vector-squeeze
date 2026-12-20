@@ -5,6 +5,7 @@
 import { dequantizeInt8, quantizeInt8 } from './int8';
 import { dequantizeBinary, getBit, quantizeBinary } from './binary';
 import { decodePQ, encodePQ } from './pq';
+import { decodeTurbo, encodeTurbo, type TurboCode } from './turbo';
 import type { Mode } from './memory';
 import type { QuantIndex } from './index';
 import { dot } from '../lib/vec';
@@ -16,6 +17,12 @@ export type Squeezed = {
   int8?: Uint8Array;
   bits?: Uint8Array;
   pq?: Uint8Array;
+  turbo?: TurboCode;
+  /** Number of snap levels (TurboQuant). */
+  levels?: number;
+  /** The snap levels themselves (TurboQuant). */
+  codebook?: Float32Array;
+  qjl?: boolean;
 };
 
 export function squeeze(v: Float32Array, mode: Mode, index: QuantIndex): Squeezed {
@@ -34,6 +41,11 @@ export function squeeze(v: Float32Array, mode: Mode, index: QuantIndex): Squeeze
       const codes = encodePQ(v, index.pq.codebook);
       return { mode, original: v, restored: decodePQ(codes, index.pq.codebook), pq: codes };
     }
+    case 'turbo': {
+      const m = index.turbo.model;
+      const code = encodeTurbo(v, m);
+      return { mode, original: v, restored: decodeTurbo(code, m), turbo: code, levels: m.codebook.length, codebook: m.codebook, qjl: m.settings.qjl };
+    }
   }
 }
 
@@ -48,6 +60,8 @@ export function storedLabel(s: Squeezed, i: number): string {
       return `bit ${getBit(s.bits!, i)}`;
     case 'pq':
       return `piece ${Math.floor(i / 8) + 1} → pattern #${s.pq![Math.floor(i / 8)]}`;
+    case 'turbo':
+      return `spun #${i + 1} → level ${s.turbo!.codes[i] + 1} of ${s.levels}${s.qjl ? ' + 1 QJL sign' : ''}`;
   }
 }
 

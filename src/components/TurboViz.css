@@ -1,0 +1,20 @@
+.turbo-viz { margin: 18px 0 0; }
+.turbo-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.turbo-steps .chip.on { background: var(--turbo); color: #1f1a2e; border-color: var(--line); }
+.turbo-viz svg { width: 100%; height: auto; display: block; border: 2px solid var(--line); border-radius: 14px; background: var(--paper-2); }
+.turbo-viz .dot {
+  fill: var(--turbo); stroke: var(--line); stroke-width: 0.6;
+  transition: transform 900ms var(--ease-bounce), r 200ms;
+}
+.turbo-viz .phase-0 .dot { fill: var(--fp32); }
+.turbo-viz .dot.sel { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.turbo-viz .axis { stroke: var(--line); stroke-width: 2; }
+.turbo-viz .bell { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; opacity: 0; transition: opacity 600ms; }
+.turbo-viz .phase-1 .bell { opacity: 0.8; }
+.turbo-viz .phase-2 .bell { opacity: 0.25; }
+.turbo-viz .level line { stroke: var(--ink-soft); stroke-dasharray: 2 4; opacity: 0; transition: opacity 500ms; }
+.turbo-viz .level text { font: 600 11px var(--mono); fill: var(--ink-soft); text-anchor: middle; opacity: 0; transition: opacity 500ms; }
+.turbo-viz .phase-1 .level line, .turbo-viz .phase-1 .level text { opacity: 0.45; }
+.turbo-viz .phase-2 .level line, .turbo-viz .phase-2 .level text { opacity: 1; }
+.turbo-viz figcaption { margin-top: 8px; min-height: 4.5em; font-size: 0.95rem; }
+.bell-key { border-bottom: 2px dashed var(--ink); }

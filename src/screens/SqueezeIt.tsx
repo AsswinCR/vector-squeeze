@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react';
 import { BarField } from '../components/BarField';
 import { ModeTabs } from '../components/ModeTabs';
 import { PQPieces } from '../components/PQPieces';
+import { TurboViz } from '../components/TurboViz';
+import { TurboSettings } from '../components/TurboSettings';
+import { useTurbo } from '../lib/turboContext';
 import { Spark } from '../components/Spark';
 import { bytesPerVector, formatBytes, MODE_INFO, sharedBytes, type Mode } from '../quant/memory';
 import { fidelity, meanAbsError, squeeze, storedLabel } from '../quant/squeeze';
@@ -19,6 +22,8 @@ const EXPLAIN: Record<Mode, string> = {
     'Only the sign survives: above zero becomes 1, everything else becomes 0. Every bar is now the same height, because the size of each number is gone. 32× smaller, but cruder.',
   pq:
     'The vector is cut into 48 pieces of 8 numbers. For each piece position, a codebook holds 256 typical patterns, learned from our library with k-means. Each piece is replaced by the 1-byte ID of its closest pattern. The codebook itself costs extra memory, stored once.',
+  turbo:
+    'From Google Research (2025–26). Every vector is first spun by one fixed random rotation. That keeps all distances, but spreads the numbers into a known bell shape, so one tiny precomputed set of levels fits every number of every vector. Each number snaps to its nearest level and costs just a few bits. Nothing is learned from your data, so a new vector can be squeezed the moment it arrives. The optional QJL step spends 1 of the bits on the leftover error so similarity scores aren’t biased low. (Bars are shown after rotating back.)',
 };
 
 type Props = { current: Current | null; idx: IndexState };
@@ -29,13 +34,15 @@ export function SqueezeIt({ current, idx }: Props) {
   const [replay, setReplay] = useState(0);
   const index = idx.state === 'ready' ? idx.index : null;
   const model = useEmbedderStatus();
+  const { settings } = useTurbo();
 
   const s = useMemo(
     () => (current && index ? squeeze(current.vector, mode, index) : null),
     [current, index, mode],
   );
   const scale = current ? maxAbs(current.vector) : 1;
-  const bytes = bytesPerVector(mode);
+  const bytes = bytesPerVector(mode, settings);
+  const shared = sharedBytes(mode, settings);
 
   return (
     <section id="squeeze" className="screen" aria-labelledby="squeeze-h" style={{ '--mc': MODE_INFO[mode].color } as React.CSSProperties}>
@@ -48,6 +55,7 @@ export function SqueezeIt({ current, idx }: Props) {
       </header>
 
       <ModeTabs mode={mode} onChange={setMode} />
+      {mode === 'turbo' && <TurboSettings />}
 
       {!current && (
         <p className="status">
@@ -55,7 +63,7 @@ export function SqueezeIt({ current, idx }: Props) {
         </p>
       )}
       {idx.state === 'building' && (
-        <p className="status" role="status">Squeezing the library four ways…</p>
+        <p className="status" role="status">Squeezing the library five ways…</p>
       )}
       {idx.state === 'error' && (
         <div className="status status-error" role="alert">Couldn’t build the compressed indexes: {idx.message}</div>
@@ -95,11 +103,22 @@ export function SqueezeIt({ current, idx }: Props) {
               </>
             )}
 
+            {mode === 'turbo' && s.turbo && s.codebook && (
+              <TurboViz
+                key={`${current.text}-${settings.bits}-${settings.qjl}`}
+                original={s.original}
+                rotated={s.turbo.rotated}
+                codes={s.turbo.codes}
+                codebook={s.codebook}
+                selected={selected}
+              />
+            )}
+
             <dl className="stats">
               <div>
                 <dt>Stored size</dt>
                 <dd className="mono">
-                  {bytes.toLocaleString()} bytes <small>{bytes === 1536 ? 'original' : `${1536 / bytes}× smaller`}</small>
+                  {bytes.toLocaleString()} bytes <small>{bytes === 1536 ? 'original' : `${Number((1536 / bytes).toFixed(1))}× smaller`}</small>
                 </dd>
               </div>
               <div>
@@ -112,10 +131,10 @@ export function SqueezeIt({ current, idx }: Props) {
                 <dt>Average error per number</dt>
                 <dd className="mono">{meanAbsError(s).toFixed(5)}</dd>
               </div>
-              {sharedBytes(mode) > 0 && (
+              {shared > 0 && (
                 <div>
-                  <dt>{mode === 'pq' ? 'Codebook (stored once)' : 'Min/step table (stored once)'}</dt>
-                  <dd className="mono">{formatBytes(sharedBytes(mode))}</dd>
+                  <dt>{mode === 'pq' ? 'Codebook (stored once)' : mode === 'turbo' ? 'Spin matrix + levels (stored once)' : 'Min/step table (stored once)'}</dt>
+                  <dd className="mono">{formatBytes(shared)}</dd>
                 </div>
               )}
             </dl>
@@ -125,6 +144,10 @@ export function SqueezeIt({ current, idx }: Props) {
 
           <p className="mode-explain">
             <b>{MODE_INFO[mode].name}.</b> {EXPLAIN[mode]}
+            {mode === 'turbo' && settings.qjl && (
+              <> <b>QJL is on,</b> so the rebuilt bars look noisier: QJL is built to make <em>similarity scores</em> right on
+              average, not to redraw each number. Compare recall in the Search race.</>
+            )}
           </p>
         </>
       )}
@@ -160,6 +183,12 @@ function Inspector({ mode, s, i, scale }: { mode: Mode; s: ReturnType<typeof squ
             {mode === 'int8' && '1 byte'}
             {mode === 'binary' && '1 bit (⅛ byte)'}
             {mode === 'pq' && '1 byte for all 8 numbers'}
+            {mode === 'turbo' && s.turbo && s.codebook && (
+              <>
+                {Math.log2(s.codebook.length)} bit{s.codebook.length > 2 ? 's' : ''}
+                {s.qjl ? ' + 1 sign bit' : ''} · spun value {s.turbo.rotated[i].toFixed(4)} → level {s.codebook[s.turbo.codes[i]].toFixed(4)}
+              </>
+            )}
           </span>
         </div>
         <span className="arrow" aria-hidden="true">→</span>

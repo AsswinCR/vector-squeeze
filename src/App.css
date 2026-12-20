@@ -132,3 +132,15 @@ main, .hero, .foot { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
 
 .foot { padding-top: 48px; padding-bottom: 48px; color: var(--ink-soft); font-size: 0.9rem; }
 .foot a { color: inherit; }
+
+/* ───────── TurboQuant settings ───────── */
+.turbo-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 16px; }
+.seg { border: 2px solid var(--line); border-radius: 12px; padding: 3px; margin: 0; display: inline-flex; align-items: center; gap: 2px; background: var(--card); }
+.seg legend { float: left; font-size: 0.85rem; font-weight: 700; padding: 0 8px 0 6px; }
+.seg label { position: relative; min-width: 34px; text-align: center; padding: 4px 8px; border-radius: 8px; cursor: pointer; font: 600 0.95rem var(--mono); }
+.seg label.on { background: var(--turbo); color: #1f1a2e; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--pos); outline-offset: 1px; }
+.qjl-toggle { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
+.qjl-toggle input { width: 18px; height: 18px; accent-color: var(--turbo); }
+.turbo-bytes { font-size: 0.9rem; color: var(--ink-soft); }

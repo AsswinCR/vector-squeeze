@@ -14,6 +14,7 @@
   --int8: #e8a500;
   --binary: #19a688;
   --pq: #8c6bff;
+  --turbo: #6cc93a;
 
   /* Bars: positive vs negative values */
   --pos: #3d7bff;
@@ -47,6 +48,7 @@
     --int8: #ffc53d;
     --binary: #3dd6b0;
     --pq: #a891ff;
+    --turbo: #9be15d;
     --pos: #6b9dff;
     --neg: #ff7088;
   }

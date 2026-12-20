@@ -14,14 +14,18 @@ import { MODES, PQ_K, PQ_M, type Mode } from './memory';
 import { recallAtK, search } from './search';
 import { makeSynthetic, timeIt } from './speed';
 import type { QuantIndex } from './index';
+import { encodeTurboAll, makeTurboModel, type TurboSettings } from './turbo';
 
-export type StressInput = { base: Float32Array; count: number; dim: number; pq: Float32Array | null; n: number };
+export type StressInput = { base: Float32Array; count: number; dim: number; pq: Float32Array | null; n: number; turbo: TurboSettings };
 export type StressResult = {
   n: number;
   queries: number;
   buildMs: Record<Mode, number>;
   pqTrainMs: number;
   pqTrainedOn: number;
+  /** Making TurboQuant's random rotation: no data involved. */
+  turboSetupMs: number;
+  turbo: TurboSettings;
   queryMs: Record<Mode, number>;
   queryMsRescored: Record<Mode, number>;
   recall: Record<Mode, number>;
@@ -35,7 +39,7 @@ const say = (text: string, step: number, of: number) => postMessage({ type: 'pro
 self.onmessage = (e: MessageEvent<StressInput>) => {
   try {
     const { base, count, dim, n } = e.data;
-    const STEPS = 7;
+    const STEPS = 8;
 
     say(`Making ${n.toLocaleString()} test vectors…`, 1, STEPS);
     const fp32 = makeSynthetic(base, count, dim, n);
@@ -69,6 +73,14 @@ self.onmessage = (e: MessageEvent<StressInput>) => {
     for (let i = 0; i < n; i++) pqCodes.set(encodePQ(fp32.subarray(i * dim, (i + 1) * dim), codebook), i * PQ_M);
     buildMs.pq = now() - t;
 
+    say('TurboQuant: making the random spin (no training), then encoding…', 6, STEPS);
+    t = now();
+    const model = makeTurboModel(dim, e.data.turbo);
+    const turboSetupMs = now() - t;
+    t = now();
+    const store = encodeTurboAll(fp32, n, model);
+    buildMs.turbo = now() - t;
+
     const index: QuantIndex = {
       count: n,
       dim,
@@ -76,12 +88,13 @@ self.onmessage = (e: MessageEvent<StressInput>) => {
       int8: { params, codes: int8 },
       binary: { codes: bin },
       pq: { codebook, codes: pqCodes },
+      turbo: { model, store },
     };
 
     // Queries: library sentences (their nudged copies are in the pile, but not them exactly).
     const qs = Array.from({ length: QUERIES }, (_, i) => base.subarray(((i * 41) % count) * dim, (((i * 41) % count) + 1) * dim));
 
-    say('Timing searches in every mode…', 6, STEPS);
+    say('Timing searches in every mode…', 7, STEPS);
     const queryMs = {} as Record<Mode, number>;
     const queryMsRescored = {} as Record<Mode, number>;
     for (const m of MODES) {
@@ -91,8 +104,8 @@ self.onmessage = (e: MessageEvent<StressInput>) => {
         m === 'fp32' ? queryMs[m] : timeIt(() => search(qs[qi++ % QUERIES], m, index, { k: 10, rescore: true }), { budgetMs: 250 });
     }
 
-    say('Measuring recall@10 against exact search…', 7, STEPS);
-    const recall = { fp32: 0, int8: 0, binary: 0, pq: 0 } as Record<Mode, number>;
+    say('Measuring recall@10 against exact search…', 8, STEPS);
+    const recall = { fp32: 0, int8: 0, binary: 0, pq: 0, turbo: 0 } as Record<Mode, number>;
     const recallRescored = { ...recall };
     for (const q of qs) {
       const truth = search(q, 'fp32', index, { k: 10 });
@@ -102,7 +115,7 @@ self.onmessage = (e: MessageEvent<StressInput>) => {
       }
     }
 
-    const result: StressResult = { n, queries: QUERIES, buildMs, pqTrainMs, pqTrainedOn: count, queryMs, queryMsRescored, recall, recallRescored };
+    const result: StressResult = { n, queries: QUERIES, buildMs, pqTrainMs, pqTrainedOn: count, turboSetupMs, turbo: e.data.turbo, queryMs, queryMsRescored, recall, recallRescored };
     postMessage({ type: 'done', result });
   } catch (err) {
     postMessage({ type: 'error', message: err instanceof Error ? err.message : String(err) });

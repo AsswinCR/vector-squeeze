@@ -4,6 +4,7 @@ import { DIM } from '../lib/model-config';
 import { MODE_INFO, MODES, totalBytes, formatBytes, type Mode } from '../quant/memory';
 import { formatDuration } from '../quant/speed';
 import type { StressResult } from '../quant/stress.worker';
+import { useTurbo } from '../lib/turboContext';
 
 const N = 20_000;
 
@@ -15,11 +16,12 @@ export function SpeedTest({ data, rescore, onResult }: Props) {
   const [result, setResult] = useState<StressResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const worker = useRef<Worker | null>(null);
+  const { settings } = useTurbo();
 
   function run() {
     worker.current?.terminate();
     setError(null);
-    setProgress({ text: 'Starting…', step: 0, of: 7 });
+    setProgress({ text: 'Starting…', step: 0, of: 8 });
     const w = new Worker(new URL('../quant/stress.worker.ts', import.meta.url), { type: 'module' });
     worker.current = w;
     w.onmessage = (e) => {
@@ -37,7 +39,7 @@ export function SpeedTest({ data, rescore, onResult }: Props) {
       setProgress(null);
       setError(e.message || 'The speed test crashed (maybe out of memory).');
     };
-    w.postMessage({ base: data.vectors.slice(), count: data.count, dim: DIM, pq: data.pqCentroids?.slice() ?? null, n: N });
+    w.postMessage({ base: data.vectors.slice(), count: data.count, dim: DIM, pq: data.pqCentroids?.slice() ?? null, n: N, turbo: settings });
   }
 
   const qms = result ? (rescore ? result.queryMsRescored : result.queryMs) : null;
@@ -92,7 +94,10 @@ export function SpeedTest({ data, rescore, onResult }: Props) {
               <tbody>
                 {MODES.map((m: Mode) => (
                   <tr key={m} style={{ '--mc': MODE_INFO[m].color } as React.CSSProperties}>
-                    <th scope="row">{MODE_INFO[m].short}</th>
+                    <th scope="row">
+                      {MODE_INFO[m].short}
+                      {m === 'turbo' && <small className="block">{result.turbo.bits} bit{result.turbo.bits > 1 ? 's' : ''}{result.turbo.qjl ? ' + QJL' : ''}</small>}
+                    </th>
                     <td>
                       <span className="speed-bar" aria-hidden="true">
                         <span style={{ transform: `scaleX(${qms[m] / slowest})` }} />
@@ -109,9 +114,14 @@ export function SpeedTest({ data, rescore, onResult }: Props) {
                           + {formatDuration(result.pqTrainMs)} k-means training on {result.pqTrainedOn.toLocaleString()} vectors
                         </small>
                       )}
+                      {m === 'turbo' && (
+                        <small className="block">
+                          + {formatDuration(result.turboSetupMs)} making the spin · no training
+                        </small>
+                      )}
                     </td>
                     <td className="mono">{m === 'fp32' ? '100% (exact)' : `${(rec[m] * 100).toFixed(1)}%`}</td>
-                    <td className="mono">{formatBytes(totalBytes(m, result.n))}</td>
+                    <td className="mono">{formatBytes(totalBytes(m, result.n, result.turbo))}</td>
                   </tr>
                 ))}
               </tbody>

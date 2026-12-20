@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { loadDataset, type Dataset } from './lib/data';
 import { loadModel } from './lib/embedder';
 import { TextToVector, type Current } from './screens/TextToVector';
@@ -6,6 +6,8 @@ import { SqueezeIt } from './screens/SqueezeIt';
 import { SearchRace, type SpeedInfo } from './screens/SearchRace';
 import { ScaleUp } from './screens/ScaleUp';
 import { useIndex } from './lib/useIndex';
+import { TurboContext } from './lib/turboContext';
+import { DEFAULT_TURBO, type TurboSettings } from './quant/turbo';
 import './App.css';
 
 const STEPS = [
@@ -19,7 +21,9 @@ export default function App() {
   const [data, setData] = useState<Dataset | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
   const [current, setCurrent] = useState<Current | null>(null);
-  const idx = useIndex(data);
+  const [turbo, setTurbo] = useState<TurboSettings>(DEFAULT_TURBO);
+  const turboCtx = useMemo(() => ({ settings: turbo, setSettings: setTurbo }), [turbo]);
+  const idx = useIndex(data, turbo);
   const [speed, setSpeed] = useState<SpeedInfo | null>(null);
 
   useEffect(() => {
@@ -28,7 +32,7 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <TurboContext.Provider value={turboCtx}>
       <a className="skip" href="#text">Skip to the first screen</a>
       <header className="hero">
         <h1 className="logo" aria-label="Vector Squeeze">
@@ -68,6 +72,6 @@ export default function App() {
         Made for learning. Everything runs in your browser, nothing is sent anywhere.{' '}
         <a href="https://github.com/AsswinCR/vector-squeeze">Source on GitHub</a>
       </footer>
-    </>
+    </TurboContext.Provider>
   );
 }

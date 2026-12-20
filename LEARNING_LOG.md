@@ -129,3 +129,40 @@
 **Problems solved**
 - One search over 1,028 vectors takes about 0.1–0.5 ms, too short to time reliably once. `timeIt` warms up, finds how many repeats fill a batch, runs 5 batches and keeps the median.
 - Recall in the stress test looked alarmingly low (62%) until I realized why: the pile has about 20 near-identical copies of each sentence, so "which 10 copies are closest" is a much harder question than the real library asks. It's now explained right under the table instead of hidden.
+
+## 2026-12-21 · Stage 7: TurboQuant
+
+**Built**
+- `src/quant/turbo.ts`: a simplified TurboQuant following the paper (Zandieh, Daliri, Hadian, Mirrokni, arXiv 2504.19874, ICLR 2026):
+  - A seeded random rotation made by orthonormalizing a Gaussian matrix (the same result as QR).
+  - A Lloyd-Max codebook computed from the known coordinate distribution, never from data.
+  - b-bit codes per number.
+  - An optional QJL residual (1 sign bit per number + the error's length γ) for unbiased dot products.
+  - Table-based scoring that never decodes.
+- 6 new tests: the rotation is orthogonal; the codebook matches the paper's values (±0.798, ±0.453, ±1.51 over √d); error shrinks with more bits and stays within the paper's bound; table scoring equals the decoded dot product; QJL is unbiased on average.
+- A fifth mode everywhere: mode tile, Squeeze screen, race lane, average recall, speed test and scale bar. A shared **bits dial (1–4)** and a **QJL switch** sit on screens 2, 3 and 4, and the index rebuilds live when either changes.
+- **Spin → snap animation:** all 384 numbers as a dot histogram. They glide to their rotated values, the theoretical bell curve fades in, then they snap into 2^b level columns. It starts on scroll and has step buttons and Replay.
+
+**Results: average recall@10 over 100 queries, rescoring off**
+
+| Mode | Bytes/vector | Recall@10 |
+|---|---|---|
+| Binary | 48 | 84.8% |
+| PQ | 48 | 91.3% |
+| Turbo 1 bit | 48 | 88.4% |
+| Turbo 2 bits | 96 | 93.5% |
+| Turbo 3 bits | 144 | 96.1% |
+| Turbo 4 bits | 192 | 98.1% |
+| INT8 | 384 | 99.7% |
+| Turbo 2 bits + QJL | 100 | 89.9% |
+| Turbo 4 bits + QJL | 196 | 96.0% |
+
+**What I learned**
+- **At equal bytes, TurboQuant beats Binary but not PQ on our data.** PQ learned its codebook *from this exact library*, so it has home advantage. TurboQuant's selling point is that it needs **no training**: the setup is one random rotation (about 0.2 s), versus PQ's 2 s of k-means, and new data can never drift away from a codebook it never had.
+- **The dial is the real win.** One method spans 48 → 192 bytes, and 4 bits gets within 2 points of INT8 at half the size.
+- **QJL hurt recall here.** QJL makes each similarity score unbiased *on average* but adds noise, and ranking the top 10 cares more about low noise than zero bias. Spending the bit on finer snapping (b bits MSE) worked better. This matches what the paper's MSE-vs-inner-product split suggests for search, but it surprised me.
+- **Our embeddings were already roughly bell-shaped** before the spin. The rotation matters most when a model has big outlier dimensions. Its value is the *guarantee*, which the animation now says honestly.
+- **In JavaScript, TurboQuant is not fast:** 9.4 ms/query at 20,000 vectors, and 3.3 s to encode, because every vector does a 384 × 384 matrix multiply. The paper's speed comes from GPU kernels and packed bit tricks. Its fixed cost is the 576 KB spin matrix in RAM (it can be regenerated from a seed, so it never needs to go on disk).
+- **The blog says "zero accuracy loss"** and the paper says "marginal degradation" at 2.5 bits. Our numbers side with the paper.
+
+**Simplifications (stated in the code):** a dense rotation (real systems often use a fast structured one), the codebook is solved numerically, codes are held one per byte in memory while memory figures count them packed, and γ is stored as a 4-byte float.

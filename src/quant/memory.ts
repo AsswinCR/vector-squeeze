@@ -4,23 +4,29 @@
  * They exclude index overhead (graphs, IDs, metadata).
  */
 
-export type Mode = 'fp32' | 'int8' | 'binary' | 'pq';
-export const MODES: Mode[] = ['fp32', 'int8', 'binary', 'pq'];
+import { DEFAULT_TURBO, type TurboSettings } from './turbo';
+
+export type Mode = 'fp32' | 'int8' | 'binary' | 'pq' | 'turbo';
+export const MODES: Mode[] = ['fp32', 'int8', 'binary', 'pq', 'turbo'];
 
 export const MODE_INFO: Record<Mode, { name: string; short: string; color: string }> = {
   fp32: { name: 'Flat FP32', short: 'FP32', color: 'var(--fp32)' },
   int8: { name: 'Scalar INT8', short: 'INT8', color: 'var(--int8)' },
   binary: { name: 'Binary', short: 'Binary', color: 'var(--binary)' },
   pq: { name: 'Product quantization', short: 'PQ', color: 'var(--pq)' },
+  turbo: { name: 'TurboQuant', short: 'Turbo', color: 'var(--turbo)' },
 };
 
 export const DIM = 384;
 export const PQ_M = 48;
 export const PQ_K = 256;
 
-/** Bytes to store one vector. */
-export function bytesPerVector(mode: Mode, dim = DIM, M = PQ_M): number {
+/** Bytes to store one vector. TurboQuant depends on its bit setting. */
+export function bytesPerVector(mode: Mode, t: TurboSettings = DEFAULT_TURBO, dim = DIM, M = PQ_M): number {
   switch (mode) {
+    case 'turbo':
+      // b bits per number, packed; QJL adds one float (γ, the error's length)
+      return Math.ceil((dim * t.bits) / 8) + (t.qjl ? 4 : 0);
     case 'fp32':
       return dim * 4; // 4-byte float per number
     case 'int8':
@@ -33,8 +39,14 @@ export function bytesPerVector(mode: Mode, dim = DIM, M = PQ_M): number {
 }
 
 /** Shared, one-time bytes a mode needs no matter how many vectors there are. */
-export function sharedBytes(mode: Mode, dim = DIM, M = PQ_M, K = PQ_K): number {
+export function sharedBytes(mode: Mode, t: TurboSettings = DEFAULT_TURBO, dim = DIM, M = PQ_M, K = PQ_K): number {
   switch (mode) {
+    case 'turbo': {
+      // the d×d rotation (+ the d×d QJL matrix) in RAM, plus a tiny codebook.
+      // Both matrices can be regenerated from a seed, but must sit in RAM to search.
+      const levels = 1 << (t.qjl ? t.bits - 1 : t.bits);
+      return dim * dim * 4 * (t.qjl ? 2 : 1) + levels * 4;
+    }
     case 'int8':
       return dim * 2 * 4; // a float min and step per dimension
     case 'pq':
@@ -45,8 +57,8 @@ export function sharedBytes(mode: Mode, dim = DIM, M = PQ_M, K = PQ_K): number {
 }
 
 /** Total bytes for n vectors, shared tables included. */
-export function totalBytes(mode: Mode, n: number): number {
-  return n * bytesPerVector(mode) + sharedBytes(mode);
+export function totalBytes(mode: Mode, n: number, t: TurboSettings = DEFAULT_TURBO): number {
+  return n * bytesPerVector(mode, t) + sharedBytes(mode, t);
 }
 
 /** Human-friendly size, using 1 KB = 1,024 bytes. */

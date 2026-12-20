@@ -8,6 +8,8 @@ import type { QuantIndex } from '../quant';
 import { formatDuration, timeIt } from '../quant/speed';
 import { SpeedTest } from '../components/SpeedTest';
 import type { StressResult } from '../quant/stress.worker';
+import { useTurbo } from '../lib/turboContext';
+import { TurboSettings } from '../components/TurboSettings';
 import './Race.css';
 
 const QUERIES = ['a pet that loves to nap', 'bad weather ruined our plans', 'learning to code', 'feeling stressed at work', 'delicious dinner ideas'];
@@ -21,6 +23,7 @@ export type SpeedInfo = { perVectorMs: Record<Mode, number>; measuredOn: number 
 type Props = { data: Dataset | null; idx: IndexState; onSpeed?: (s: SpeedInfo) => void };
 
 export function SearchRace({ data, idx, onSpeed }: Props) {
+  const { settings: turbo } = useTurbo();
   const status = useEmbedderStatus();
   const index = idx.state === 'ready' ? idx.index : null;
   const [text, setText] = useState(QUERIES[0]);
@@ -84,7 +87,7 @@ export function SearchRace({ data, idx, onSpeed }: Props) {
         <span className="sticker" style={{ background: 'var(--binary)' }} aria-hidden="true">3</span>
         <div>
           <h2 id="race-h">Search race</h2>
-          <p className="lede">One question, four copies of the library. Which ones still find the right answers?</p>
+          <p className="lede">One question, five copies of the library. Which ones still find the right answers?</p>
         </div>
       </header>
 
@@ -104,6 +107,8 @@ export function SearchRace({ data, idx, onSpeed }: Props) {
           <button key={q} className="chip" disabled={!ready || busy} onClick={() => { setText(q); run(q); }}>{q}</button>
         ))}
       </div>
+
+      <TurboSettings compact />
 
       <div className="race-controls">
         <button
@@ -125,7 +130,7 @@ export function SearchRace({ data, idx, onSpeed }: Props) {
       {status.state === 'error' && !query && (
         <p className="status">The race needs the AI model to understand your query, and it failed to load. Use “Try again” in step 1.</p>
       )}
-      {!index && <p className="status" role="status">Preparing the four copies of the library…</p>}
+      {!index && <p className="status" role="status">Preparing the five copies of the library…</p>}
 
       {results && data && (
         <div className="race-grid" aria-live="polite">
@@ -143,7 +148,7 @@ export function SearchRace({ data, idx, onSpeed }: Props) {
                     </div>
                     <div>
                       <span className="stat-label">memory</span>
-                      <span className="stat-big mono">{formatBytes(totalBytes(m, data.count))}</span>
+                      <span className="stat-big mono">{formatBytes(totalBytes(m, data.count, turbo))}</span>
                     </div>
                     <div>
                       <span className="stat-label">speed</span>
@@ -156,6 +161,7 @@ export function SearchRace({ data, idx, onSpeed }: Props) {
                     {m === 'int8' && 'Includes the 3 KB min/step table.'}
                     {m === 'binary' && 'No extra tables needed.'}
                     {m === 'pq' && `Includes the ${formatBytes(totalBytes('pq', 0))} codebook.`}
+                    {m === 'turbo' && `${turbo.bits} bit${turbo.bits > 1 ? 's' : ''}${turbo.qjl ? ' incl. QJL' : ''}. Includes the ${formatBytes(totalBytes('turbo', 0, turbo))} spin matrix.`}
                     {extra && ` Rescoring also needs the ${formatBytes(totalBytes('fp32', data.count))} originals (often kept on disk).`}
                   </p>
                 </header>
@@ -222,7 +228,7 @@ function useAverageRecall(index: QuantIndex | null, rescore: boolean) {
     if (!index) return;
     let cancelled = false;
     const ids = Array.from({ length: BENCH_QUERIES }, (_, i) => Math.floor((i * index.count) / BENCH_QUERIES));
-    const sums: Record<Mode, number> = { fp32: 0, int8: 0, binary: 0, pq: 0 };
+    const sums: Record<Mode, number> = { fp32: 0, int8: 0, binary: 0, pq: 0, turbo: 0 };
     let i = 0;
     function chunk() {
       if (cancelled) return;
@@ -233,7 +239,7 @@ function useAverageRecall(index: QuantIndex | null, rescore: boolean) {
         for (const m of MODES) sums[m] += recallAtK(search(q, m, index!, { k: K, rescore, candidates: CANDIDATES }), truth);
       }
       if (i < ids.length) setTimeout(chunk, 0);
-      else setRes({ index: index!, rescore, value: { fp32: 1, int8: sums.int8 / ids.length, binary: sums.binary / ids.length, pq: sums.pq / ids.length } });
+      else setRes({ index: index!, rescore, value: { fp32: 1, int8: sums.int8 / ids.length, binary: sums.binary / ids.length, pq: sums.pq / ids.length, turbo: sums.turbo / ids.length } });
     }
     chunk();
     return () => {

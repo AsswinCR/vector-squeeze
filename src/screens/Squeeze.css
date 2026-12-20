@@ -1,9 +1,10 @@
 /* ───────── Mode tiles ───────── */
 .mode-tabs {
   border: 0; padding: 0; margin: 0 0 18px;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
 }
-@media (max-width: 760px) { .mode-tabs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .mode-tabs { grid-template-columns: repeat(2, 1fr); } .mode-tab:last-child { grid-column: span 2; } }
+.new-tag { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--turbo); color: #1f1a2e; font: 700 0.65rem var(--mono); text-transform: uppercase; vertical-align: 2px; }
 
 .mode-tab {
   position: relative; display: flex; flex-direction: column; gap: 4px;
