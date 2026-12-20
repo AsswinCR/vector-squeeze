@@ -91,7 +91,7 @@ export function TextToVector({ data, current, onChange }: Props) {
           autoComplete="off"
         />
         <button className="btn btn-big" disabled={!ready || busy || !text.trim()}>
-          {busy ? 'Thinking…' : ready ? 'Vectorize ⏎' : 'Loading…'}
+          {busy ? 'Thinking…' : ready ? 'Vectorize ⏎' : status.state === 'error' ? 'Model unavailable' : 'Loading…'}
         </button>
       </form>
       <div className="chips" aria-label="Example sentences">

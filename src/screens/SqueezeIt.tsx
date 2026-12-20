@@ -6,6 +6,7 @@ import { Spark } from '../components/Spark';
 import { bytesPerVector, formatBytes, MODE_INFO, sharedBytes, type Mode } from '../quant/memory';
 import { fidelity, meanAbsError, squeeze, storedLabel } from '../quant/squeeze';
 import { maxAbs } from '../lib/vec';
+import { useEmbedderStatus } from '../lib/embedder';
 import type { IndexState } from '../lib/useIndex';
 import type { Current } from './TextToVector';
 import './Squeeze.css';
@@ -27,6 +28,7 @@ export function SqueezeIt({ current, idx }: Props) {
   const [selected, setSelected] = useState<number | null>(null);
   const [replay, setReplay] = useState(0);
   const index = idx.state === 'ready' ? idx.index : null;
+  const model = useEmbedderStatus();
 
   const s = useMemo(
     () => (current && index ? squeeze(current.vector, mode, index) : null),
@@ -47,7 +49,11 @@ export function SqueezeIt({ current, idx }: Props) {
 
       <ModeTabs mode={mode} onChange={setMode} />
 
-      {!current && <p className="status">Type a sentence in step 1 first.</p>}
+      {!current && (
+        <p className="status">
+          {model.state === 'error' ? 'This screen needs the AI model, which failed to load. Use “Try again” in step 1.' : 'Type a sentence in step 1 first.'}
+        </p>
+      )}
       {idx.state === 'building' && (
         <p className="status" role="status">Squeezing the library four ways…</p>
       )}

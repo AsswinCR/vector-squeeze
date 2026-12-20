@@ -100,6 +100,9 @@ export function SearchRace({ data, idx }: Props) {
         </p>
       </div>
 
+      {status.state === 'error' && !query && (
+        <p className="status">The race needs the AI model to understand your query, and it failed to load. Use “Try again” in step 1.</p>
+      )}
       {!index && <p className="status" role="status">Preparing the four copies of the library…</p>}
 
       {results && data && (

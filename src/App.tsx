@@ -4,6 +4,7 @@ import { loadModel } from './lib/embedder';
 import { TextToVector, type Current } from './screens/TextToVector';
 import { SqueezeIt } from './screens/SqueezeIt';
 import { SearchRace } from './screens/SearchRace';
+import { ScaleUp } from './screens/ScaleUp';
 import { useIndex } from './lib/useIndex';
 import './App.css';
 
@@ -59,6 +60,7 @@ export default function App() {
         <TextToVector data={data} current={current} onChange={setCurrent} />
         <SqueezeIt current={current} idx={idx} />
         <SearchRace data={data} idx={idx} />
+        <ScaleUp />
       </main>
 
       <footer className="foot">

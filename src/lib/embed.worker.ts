@@ -37,6 +37,8 @@ self.onmessage = async (e: MessageEvent) => {
   const msg = e.data;
   try {
     if (msg.type === 'load') {
+      // Dev-only switch for checking the error screen (see embedder.ts).
+      if (msg.simulateError) throw new Error('Simulated download failure (dev mode test)');
       await load();
       postMessage({ type: 'ready' });
     } else if (msg.type === 'embed') {

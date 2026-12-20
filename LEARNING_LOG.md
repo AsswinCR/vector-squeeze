@@ -72,3 +72,19 @@
 **Problems solved**
 - Four lanes squeezed into a 1,060px column wrapped every sentence onto three lines. The lane grid now breaks out of the column on wide screens (up to 1,320px), drops to 2 columns on tablets and becomes a scroll-snap carousel on phones.
 - Lane headers had different heights (PQ mentions its codebook), so result rows didn't line up across lanes. Each lane now has a fixed-height note line.
+
+## 2026-12-20 · Stage 4: Scale it up + accessibility pass
+
+**Built**
+- The Scale it up screen: a log-scale slider from 1,000 to 1 billion vectors, with quick-jump stops (1K, 1M, 10M, 100M, 1B). Bars show the RAM per mode, a rough "fits in a phone / laptop / server" label, and the PQ codebook and INT8 table sizes. It's clearly labeled as estimates that exclude index overhead and rescoring originals.
+- `src/lib/scale.ts` (slider mapping, number formatting) with 3 tests.
+- The model-failure path, checked on screen with a development-only `?simulate-model-error` switch. Step 1 shows the error and a **Try again** button, the button reads "Model unavailable", and steps 2 and 3 say why they're empty.
+- Reduced motion now also removes animation *delays*, so staggered bars and PQ tiles appear at once instead of popping in late.
+
+**Concept**
+- Memory grows in a straight line with the vector count. Compression changes the *slope*. At 1 billion vectors: FP32 about 1.40 TB (several servers), INT8 358 GB, Binary and PQ about 44.7 GB (one machine).
+- Fixed costs matter at small scale. At 1,000 vectors, the 384 KB PQ codebook is **89%** of PQ's memory, and PQ is bigger than Binary. The codebook only pays off with many vectors.
+
+**Problems solved**
+- A linear slider from 1K to 1B would spend 99.9% of its length above 1 million. A log scale gives each ×10 the same distance, rounded to friendly numbers (2 significant digits).
+- Accessibility checks: 32 interactive controls, all with accessible names; the headings go h1 → h2 per screen → h3 per lane; the slider announces "10 million vectors" rather than a raw position; no sideways overflow at 375px.

@@ -54,7 +54,9 @@ function friendly(raw: string) {
 export function loadModel() {
   if (status.state === 'loading' || status.state === 'ready') return;
   setStatus({ state: 'loading', progress: null });
-  getWorker().postMessage({ type: 'load' });
+  // In development only, add ?simulate-model-error to the URL to see the error screen.
+  const simulateError = import.meta.env.DEV && location.search.includes('simulate-model-error');
+  getWorker().postMessage({ type: 'load', simulateError });
 }
 
 /** Turn a sentence into its 384-number vector. */
