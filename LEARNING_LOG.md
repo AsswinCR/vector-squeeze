@@ -103,3 +103,29 @@
 - The first screenshots captured the top of the page instead of each section. Element positions were measured relative to the visible window after scrolling, but the crop expects page coordinates. Adding the scroll offset fixed it.
 - The linter flagged two places that reset React state inside an effect. Results are now derived instead: the index status reads "building" whenever data exists but the worker hasn't answered, and the benchmark result is tagged with the settings it was computed for, so a stale number is never shown.
 - The README originally said Node 20+, but Vitest needs Node 22.12+. It now says so.
+
+## 2026-12-21 · Stage 6: Speed
+
+**Built**
+- `src/quant/speed.ts`: `timeIt` (repeat a call in batches and take the median batch), a seeded Gaussian generator, `makeSynthetic` (nudged copies of library vectors) and `formatDuration`, with 4 tests.
+- Each Search race lane now shows a live **speed**: the median time of one full search, measured by repeating it in your browser.
+- A **speed test** card: builds a 20,000-vector pile in a web worker, then times building each index, answering queries (with and without rescoring), recall@10 and memory. It shows step-by-step progress.
+- **Scale it up** now estimates "time per search" for N vectors, scaled from the speed measured in your browser. It's clearly labeled as a single-thread, check-every-vector estimate.
+
+**Concept: measured in Chrome on my laptop**
+
+| 20,000 vectors | Time per query | Build index | Recall@10 |
+|---|---|---|---|
+| FP32 | 9.0 ms | — | 100% |
+| INT8 | 8.5 ms | 48 ms | 96.8% |
+| Binary | 1.5 ms (6.1× faster) | 58 ms | 62.0% |
+| PQ | 1.4 ms (6.6× faster) | 3.6 s encode + 2.0 s k-means | 62.0% |
+
+- **Fewer bytes → faster scans,** but only if the hardware can take advantage. Binary compares 48 bytes with a bit-count lookup, and PQ adds up 48 table lookups. Both beat 384 multiply-adds.
+- **INT8 is *not* faster in JavaScript.** It still does one multiply per number. On real CPUs and GPUs, INT8 wins because memory bandwidth, not math, is the bottleneck. This browser demo can't show that effect.
+- **PQ has a fixed cost per query.** Building the 48 × 256 lookup table costs the same no matter how many vectors there are. At 1,028 vectors that table dominates (PQ 209 µs vs Binary 77 µs). At 20,000 it's paid back and PQ edges ahead.
+- **PQ is the slowest to build.** Training the codebook (2 s) and encoding (3.6 s) dwarf INT8 and Binary (about 50 ms). That's the gap TurboQuant targets next.
+
+**Problems solved**
+- One search over 1,028 vectors takes about 0.1–0.5 ms, too short to time reliably once. `timeIt` warms up, finds how many repeats fill a batch, runs 5 batches and keeps the median.
+- Recall in the stress test looked alarmingly low (62%) until I realized why: the pile has about 20 near-identical copies of each sentence, so "which 10 copies are closest" is a much harder question than the real library asks. It's now explained right under the table instead of hidden.

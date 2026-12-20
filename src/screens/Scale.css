@@ -34,7 +34,7 @@
 
 /* ───────── RAM bars ───────── */
 .ram-bars { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 16px; }
-.ram-bars li { display: grid; grid-template-columns: 11em 1fr 15em; gap: 14px; align-items: center; }
+.ram-bars li { display: grid; grid-template-columns: 11em 1fr 16em; gap: 14px; align-items: center; }
 .ram-label { display: flex; flex-direction: column; }
 .ram-name { font-weight: 700; }
 .ram-per { font-size: 0.78rem; color: var(--ink-soft); }
@@ -48,6 +48,7 @@
 .ram-size { font-size: 1.25rem; font-weight: 600; }
 .ram-fits { font-size: 0.82rem; }
 .ram-note { font-size: 0.75rem; color: var(--ink-soft); }
+.ram-scan { font-size: 0.78rem; }
 
 @media (max-width: 720px) {
   .ram-bars li { grid-template-columns: 1fr auto; grid-template-areas: 'label val' 'track track'; gap: 6px 10px; }

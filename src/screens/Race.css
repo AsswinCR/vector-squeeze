@@ -39,7 +39,7 @@
 }
 .lane-head { background: var(--mc); color: #1f1a2e; padding: 12px 14px; border-bottom: 2px solid var(--line); }
 .lane-head h3 { font-size: 1.05rem; }
-.lane-stats { display: flex; gap: 16px; margin-top: 8px; }
+.lane-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
 .lane-stats > div { display: flex; flex-direction: column; }
 .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
 .stat-big { font-size: 1.15rem; font-weight: 600; }
@@ -75,3 +75,21 @@
 .bench-track { height: 18px; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--paper-2); }
 .bench-fill { display: block; height: 100%; background: var(--mc); transform-origin: left; transition: transform 600ms var(--ease-bounce); }
 .bench-val { text-align: right; }
+
+/* ───────── Speed test ───────── */
+.speedtest { margin-top: 22px; }
+.speedtest-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.speedtest-head > div { flex: 1; min-width: 260px; }
+.speedtest h3 { font-size: 1.1rem; }
+.speedtest .status { margin-top: 14px; }
+.table-scroll { overflow-x: auto; margin-top: 14px; }
+.speed-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 620px; }
+.speed-table th, .speed-table td { text-align: left; padding: 8px 10px; border-bottom: 1.5px dashed color-mix(in srgb, var(--ink) 20%, transparent); vertical-align: middle; }
+.speed-table thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.speed-table tbody th { border-left: 6px solid var(--mc); }
+.speed-table td { white-space: nowrap; }
+.speed-table small { color: var(--ink-soft); }
+.speed-table small.block { display: block; }
+.speed-bar { display: inline-block; vertical-align: middle; width: 90px; height: 12px; margin-right: 8px; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--paper-2); }
+.speed-bar span { display: block; height: 100%; background: var(--mc); transform-origin: left; transition: transform 500ms var(--ease-bounce); }
+.speed-caveat { margin-top: 12px; font-size: 0.85rem; }

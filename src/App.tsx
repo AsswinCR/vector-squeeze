@@ -3,7 +3,7 @@ import { loadDataset, type Dataset } from './lib/data';
 import { loadModel } from './lib/embedder';
 import { TextToVector, type Current } from './screens/TextToVector';
 import { SqueezeIt } from './screens/SqueezeIt';
-import { SearchRace } from './screens/SearchRace';
+import { SearchRace, type SpeedInfo } from './screens/SearchRace';
 import { ScaleUp } from './screens/ScaleUp';
 import { useIndex } from './lib/useIndex';
 import './App.css';
@@ -20,6 +20,7 @@ export default function App() {
   const [dataError, setDataError] = useState<string | null>(null);
   const [current, setCurrent] = useState<Current | null>(null);
   const idx = useIndex(data);
+  const [speed, setSpeed] = useState<SpeedInfo | null>(null);
 
   useEffect(() => {
     loadModel();
@@ -59,8 +60,8 @@ export default function App() {
         )}
         <TextToVector data={data} current={current} onChange={setCurrent} />
         <SqueezeIt current={current} idx={idx} />
-        <SearchRace data={data} idx={idx} />
-        <ScaleUp />
+        <SearchRace data={data} idx={idx} onSpeed={setSpeed} />
+        <ScaleUp speed={speed} />
       </main>
 
       <footer className="foot">

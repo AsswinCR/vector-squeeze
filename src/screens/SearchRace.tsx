@@ -5,6 +5,9 @@ import type { IndexState } from '../lib/useIndex';
 import { formatBytes, MODE_INFO, MODES, totalBytes, type Mode } from '../quant/memory';
 import { recallAtK, search, type Hit } from '../quant/search';
 import type { QuantIndex } from '../quant';
+import { formatDuration, timeIt } from '../quant/speed';
+import { SpeedTest } from '../components/SpeedTest';
+import type { StressResult } from '../quant/stress.worker';
 import './Race.css';
 
 const QUERIES = ['a pet that loves to nap', 'bad weather ruined our plans', 'learning to code', 'feeling stressed at work', 'delicious dinner ideas'];
@@ -12,9 +15,12 @@ const K = 10;
 const CANDIDATES = 40;
 const BENCH_QUERIES = 100;
 
-type Props = { data: Dataset | null; idx: IndexState };
+/** Measured cost of scanning one vector, per mode (used for Scale it up estimates). */
+export type SpeedInfo = { perVectorMs: Record<Mode, number>; measuredOn: number };
 
-export function SearchRace({ data, idx }: Props) {
+type Props = { data: Dataset | null; idx: IndexState; onSpeed?: (s: SpeedInfo) => void };
+
+export function SearchRace({ data, idx, onSpeed }: Props) {
   const status = useEmbedderStatus();
   const index = idx.state === 'ready' ? idx.index : null;
   const [text, setText] = useState(QUERIES[0]);
@@ -53,6 +59,22 @@ export function SearchRace({ data, idx }: Props) {
   }, [index, query, rescore]);
 
   const bench = useAverageRecall(index, rescore);
+  const speeds = useLaneSpeeds(index, query?.vector ?? null, rescore);
+
+  // Report per-vector scan cost (without rescoring) for the Scale it up estimates.
+  useEffect(() => {
+    if (speeds && !rescore && index && onSpeed) {
+      const perVectorMs = {} as Record<Mode, number>;
+      for (const m of MODES) perVectorMs[m] = speeds[m] / index.count;
+      onSpeed({ perVectorMs, measuredOn: index.count });
+    }
+  }, [speeds, rescore, index, onSpeed]);
+
+  function onStress(r: StressResult) {
+    const perVectorMs = {} as Record<Mode, number>;
+    for (const m of MODES) perVectorMs[m] = r.queryMs[m] / r.n;
+    onSpeed?.({ perVectorMs, measuredOn: r.n });
+  }
   const ready = status.state === 'ready' && !!index;
   const flatIds = new Set(results?.fp32.map((h) => h.id));
 
@@ -123,6 +145,10 @@ export function SearchRace({ data, idx }: Props) {
                       <span className="stat-label">memory</span>
                       <span className="stat-big mono">{formatBytes(totalBytes(m, data.count))}</span>
                     </div>
+                    <div>
+                      <span className="stat-label">speed</span>
+                      <span className="stat-big mono">{speeds ? formatDuration(speeds[m]) : '…'}</span>
+                    </div>
                   </div>
                   <span className="meter" aria-hidden="true"><span style={{ transform: `scaleX(${recall})` }} /></span>
                   <p className="lane-extra">
@@ -170,11 +196,14 @@ export function SearchRace({ data, idx }: Props) {
         </div>
       )}
 
+      {data && index && <SpeedTest data={data} rescore={rescore} onResult={onStress} />}
+
       <details className="explain">
         <summary>What is recall@10, and why rescore?</summary>
         <ul>
           <li><b>Recall@10</b> is the share of the true top 10 (from exact Flat FP32 search) that a compressed copy also found. 10/10 means nothing was missed.</li>
           <li>Results with a striped background are ones Flat did <em>not</em> rank in its top 10: the compression pushed a different sentence in.</li>
+          <li><b>Speed</b> is the median time for one full search (scan all {data?.count.toLocaleString() ?? '1,028'} vectors and pick the top 10), timed by repeating it many times in your browser. Tiny numbers like these jump around a little between runs.</li>
           <li><b>Rescoring</b> uses the cheap compressed copy to make a short list quickly, then checks only those few with the precise originals. You get the memory savings for the big scan and almost all the accuracy back. The cost: the originals must still be stored somewhere, usually on cheaper disk.</li>
         </ul>
       </details>
@@ -212,4 +241,31 @@ function useAverageRecall(index: QuantIndex | null, rescore: boolean) {
     };
   }, [index, rescore]);
   return res && res.index === index && res.rescore === rescore ? res.value : null;
+}
+
+/**
+ * Time one search per mode for the current query (median of repeated runs).
+ * Runs one mode per tick so typing and animations stay smooth.
+ */
+function useLaneSpeeds(index: QuantIndex | null, q: Float32Array | null, rescore: boolean) {
+  const [res, setRes] = useState<{ q: Float32Array; rescore: boolean; value: Record<Mode, number> } | null>(null);
+  useEffect(() => {
+    if (!index || !q) return;
+    let cancelled = false;
+    const value = {} as Record<Mode, number>;
+    let i = 0;
+    function next() {
+      if (cancelled) return;
+      const m = MODES[i++];
+      value[m] = timeIt(() => search(q!, m, index!, { k: K, rescore, candidates: CANDIDATES }), { budgetMs: 40 });
+      if (i < MODES.length) setTimeout(next, 0);
+      else setRes({ q: q!, rescore, value: { ...value } });
+    }
+    const t = setTimeout(next, 300); // let the results animate in first
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [index, q, rescore]);
+  return res && res.q === q && res.rescore === rescore ? res.value : null;
 }
