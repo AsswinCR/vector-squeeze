@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f1a2e} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} .soft{fill:#5d5670} .t{font-size:26px;font-weight:800} .s{font-size:15px} .xs{font-size:12.5px}
+@keyframes flow0{from{transform:translateX(0)}to{transform:translateX(62px)}}.flow0{animation:flow0 0.50s linear infinite}
+@keyframes prog0{from{transform:scaleX(0)}to{transform:scaleX(1)}}.prog0{transform-box:fill-box;transform-origin:left;animation:prog0 8.000s linear infinite}
+@keyframes flow1{from{transform:translateX(0)}to{transform:translateX(18px)}}.flow1{animation:flow1 0.15s linear infinite}
+@keyframes prog1{from{transform:scaleX(0)}to{transform:scaleX(1)}}.prog1{transform-box:fill-box;transform-origin:left;animation:prog1 0.250s linear infinite}
+@keyframes tk0{0%,3.12%{fill:#fffdf8}3.12%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk0{animation:tk0 8s linear infinite}
+@keyframes tk1{0%,6.24%{fill:#fffdf8}6.25%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk1{animation:tk1 8s linear infinite}
+@keyframes tk2{0%,9.37%{fill:#fffdf8}9.38%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk2{animation:tk2 8s linear infinite}
+@keyframes tk3{0%,12.49%{fill:#fffdf8}12.50%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk3{animation:tk3 8s linear infinite}
+@keyframes tk4{0%,15.62%{fill:#fffdf8}15.62%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk4{animation:tk4 8s linear infinite}
+@keyframes tk5{0%,18.74%{fill:#fffdf8}18.75%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk5{animation:tk5 8s linear infinite}
+@keyframes tk6{0%,21.86%{fill:#fffdf8}21.88%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk6{animation:tk6 8s linear infinite}
+@keyframes tk7{0%,24.99%{fill:#fffdf8}25.00%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk7{animation:tk7 8s linear infinite}
+@keyframes tk8{0%,28.11%{fill:#fffdf8}28.12%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk8{animation:tk8 8s linear infinite}
+@keyframes tk9{0%,31.24%{fill:#fffdf8}31.25%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk9{animation:tk9 8s linear infinite}
+@keyframes tk10{0%,34.37%{fill:#fffdf8}34.38%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk10{animation:tk10 8s linear infinite}
+@keyframes tk11{0%,37.49%{fill:#fffdf8}37.50%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk11{animation:tk11 8s linear infinite}
+@keyframes tk12{0%,40.62%{fill:#fffdf8}40.62%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk12{animation:tk12 8s linear infinite}
+@keyframes tk13{0%,43.74%{fill:#fffdf8}43.75%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk13{animation:tk13 8s linear infinite}
+@keyframes tk14{0%,46.87%{fill:#fffdf8}46.88%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk14{animation:tk14 8s linear infinite}
+@keyframes tk15{0%,49.99%{fill:#fffdf8}50.00%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk15{animation:tk15 8s linear infinite}
+@keyframes tk16{0%,53.12%{fill:#fffdf8}53.12%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk16{animation:tk16 8s linear infinite}
+@keyframes tk17{0%,56.24%{fill:#fffdf8}56.25%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk17{animation:tk17 8s linear infinite}
+@keyframes tk18{0%,59.37%{fill:#fffdf8}59.38%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk18{animation:tk18 8s linear infinite}
+@keyframes tk19{0%,62.49%{fill:#fffdf8}62.50%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk19{animation:tk19 8s linear infinite}
+@keyframes tk20{0%,65.61%{fill:#fffdf8}65.62%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk20{animation:tk20 8s linear infinite}
+@keyframes tk21{0%,68.74%{fill:#fffdf8}68.75%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk21{animation:tk21 8s linear infinite}
+@keyframes tk22{0%,71.86%{fill:#fffdf8}71.88%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk22{animation:tk22 8s linear infinite}
+@keyframes tk23{0%,74.99%{fill:#fffdf8}75.00%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk23{animation:tk23 8s linear infinite}
+@keyframes tk24{0%,78.11%{fill:#fffdf8}78.12%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk24{animation:tk24 8s linear infinite}
+@keyframes tk25{0%,81.24%{fill:#fffdf8}81.25%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk25{animation:tk25 8s linear infinite}
+@keyframes tk26{0%,84.36%{fill:#fffdf8}84.38%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk26{animation:tk26 8s linear infinite}
+@keyframes tk27{0%,87.49%{fill:#fffdf8}87.50%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk27{animation:tk27 8s linear infinite}
+@keyframes tk28{0%,90.61%{fill:#fffdf8}90.62%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk28{animation:tk28 8s linear infinite}
+@keyframes tk29{0%,93.74%{fill:#fffdf8}93.75%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk29{animation:tk29 8s linear infinite}
+@keyframes tk30{0%,96.86%{fill:#fffdf8}96.88%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk30{animation:tk30 8s linear infinite}
+@keyframes tk31{0%,99.99%{fill:#fffdf8}100.00%,99%{fill:#19a688}100%{fill:#fffdf8}}.tk31{animation:tk31 8s linear infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect x="2" y="2" width="896" height="426" rx="20" fill="#fff6e8" stroke="#1f1a2e" stroke-width="3"/>
+<text x="34" y="52" class="t">Memory is also a speed problem</text>
+<text x="34" y="80" class="s soft">A brute-force search reads every vector through the same memory pipe. Fewer bytes → more searches per second.</text>
+<rect x="34" y="112" width="130" height="250" rx="14" fill="#fffdf8" stroke="#1f1a2e" stroke-width="3"/>
+<text x="99" y="243" text-anchor="middle" class="mono" style="font-size:14px;font-weight:700">MEMORY</text>
+<rect x="736" y="112" width="130" height="250" rx="14" fill="#fffdf8" stroke="#1f1a2e" stroke-width="3"/>
+<text x="801" y="243" text-anchor="middle" class="mono" style="font-size:14px;font-weight:700">PROCESSOR</text>
+<rect x="164" y="128" width="8" height="14" fill="#1f1a2e"/><rect x="728" y="128" width="8" height="14" fill="#1f1a2e"/>
+<rect x="164" y="168" width="8" height="14" fill="#1f1a2e"/><rect x="728" y="168" width="8" height="14" fill="#1f1a2e"/>
+<rect x="164" y="208" width="8" height="14" fill="#1f1a2e"/><rect x="728" y="208" width="8" height="14" fill="#1f1a2e"/>
+<rect x="164" y="248" width="8" height="14" fill="#1f1a2e"/><rect x="728" y="248" width="8" height="14" fill="#1f1a2e"/>
+<rect x="164" y="288" width="8" height="14" fill="#1f1a2e"/><rect x="728" y="288" width="8" height="14" fill="#1f1a2e"/>
+<rect x="164" y="328" width="8" height="14" fill="#1f1a2e"/><rect x="728" y="328" width="8" height="14" fill="#1f1a2e"/>
+<rect x="180" y="140" width="540" height="44" rx="22" fill="#ffecd2" stroke="#1f1a2e" stroke-width="2.5"/>
+<clipPath id="cp0"><rect x="182" y="142" width="536" height="40" rx="20"/></clipPath>
+<g clip-path="url(#cp0)"><g class="flow0"><rect x="118" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="180" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="242" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="304" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="366" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="428" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="490" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="552" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="614" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="676" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/><rect x="738" y="150" width="54" height="24" rx="5" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/></g></g>
+<text x="180" y="130" style="font-size:16px;font-weight:700">Flat FP32 <tspan class="mono soft" style="font-size:13px;font-weight:400">1,536 B/vector · 1.43 TB per search</tspan></text>
+<rect x="180" y="198" width="540" height="12" rx="6" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="prog0" x="180" y="198" width="540" height="12" rx="6" fill="#ff6b3d"/>
+<text x="720" y="228" text-anchor="end" class="mono" style="font-size:13px;font-weight:700">one search ≈ 0.8 s</text>
+<rect x="180" y="260" width="540" height="44" rx="22" fill="#ffecd2" stroke="#1f1a2e" stroke-width="2.5"/>
+<clipPath id="cp1"><rect x="182" y="262" width="536" height="40" rx="20"/></clipPath>
+<g clip-path="url(#cp1)"><g class="flow1"><rect x="162" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="180" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="198" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="216" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="234" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="252" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="270" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="288" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="306" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="324" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="342" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="360" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="378" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="396" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="414" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="432" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="450" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="468" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="486" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="504" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="522" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="540" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="558" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="576" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="594" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="612" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="630" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="648" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="666" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="684" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="702" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="720" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/><rect x="738" y="270" width="10" height="24" rx="5" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/></g></g>
+<text x="180" y="250" style="font-size:16px;font-weight:700">Binary / PQ <tspan class="mono soft" style="font-size:13px;font-weight:400">48 B/vector · 45 GB per search</tspan></text>
+<rect x="180" y="318" width="540" height="12" rx="6" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="prog1" x="180" y="318" width="540" height="12" rx="6" fill="#19a688"/>
+<text x="720" y="348" text-anchor="end" class="mono" style="font-size:13px;font-weight:700">one search ≈ 25 ms</text>
+<text x="180" y="386" class="xs mono soft">searches finished while FP32 does one:</text>
+<rect class="tk0" x="472.0" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk1" x="479.8" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk2" x="487.6" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk3" x="495.4" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk4" x="503.2" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk5" x="511.0" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk6" x="518.8" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk7" x="526.6" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk8" x="534.4" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk9" x="542.2" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk10" x="550.0" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk11" x="557.8" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk12" x="565.6" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk13" x="573.4" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk14" x="581.2" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk15" x="589.0" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk16" x="596.8" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk17" x="604.6" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk18" x="612.4" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk19" x="620.2" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk20" x="628.0" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk21" x="635.8" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk22" x="643.6" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk23" x="651.4" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk24" x="659.2" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk25" x="667.0" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk26" x="674.8" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk27" x="682.6" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk28" x="690.4" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk29" x="698.2" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk30" x="706.0" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<rect class="tk31" x="713.8" y="376" width="5.5" height="12" rx="1.5" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1"/>
+<text x="34" y="414" class="xs soft">Times assume ~2 TB/s, roughly high-end GPU memory. Real indexes (like HNSW) read only part of the data, but bytes per vector still set the pace.</text>
+</svg>

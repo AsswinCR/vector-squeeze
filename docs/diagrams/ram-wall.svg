@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f1a2e} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} .soft{fill:#5d5670} .t{font-size:26px;font-weight:800} .s{font-size:15px} .xs{font-size:12.5px}
+@keyframes g0{0%,3.6%{transform:scaleX(0)}15.5%,92%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}@keyframes l0{0%,15.5%{opacity:0}18.5%,92%{opacity:1}96%,100%{opacity:0}}.g0{transform-box:fill-box;transform-origin:left;animation:g0 11s cubic-bezier(.3,1.3,.6,1) infinite}.l0{animation:l0 11s infinite}
+@keyframes g1{0%,13.6%{transform:scaleX(0)}25.5%,92%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}@keyframes l1{0%,25.5%{opacity:0}28.5%,92%{opacity:1}96%,100%{opacity:0}}.g1{transform-box:fill-box;transform-origin:left;animation:g1 11s cubic-bezier(.3,1.3,.6,1) infinite}.l1{animation:l1 11s infinite}
+@keyframes g2{0%,23.6%{transform:scaleX(0)}35.5%,92%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}@keyframes l2{0%,35.5%{opacity:0}38.5%,92%{opacity:1}96%,100%{opacity:0}}.g2{transform-box:fill-box;transform-origin:left;animation:g2 11s cubic-bezier(.3,1.3,.6,1) infinite}.l2{animation:l2 11s infinite}
+@keyframes g3{0%,33.6%{transform:scaleX(0)}45.5%,92%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}@keyframes l3{0%,45.5%{opacity:0}48.5%,92%{opacity:1}96%,100%{opacity:0}}.g3{transform-box:fill-box;transform-origin:left;animation:g3 11s cubic-bezier(.3,1.3,.6,1) infinite}.l3{animation:l3 11s infinite}
+@keyframes g4{0%,43.6%{transform:scaleX(0)}55.5%,92%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}@keyframes l4{0%,55.5%{opacity:0}58.5%,92%{opacity:1}96%,100%{opacity:0}}.g4{transform-box:fill-box;transform-origin:left;animation:g4 11s cubic-bezier(.3,1.3,.6,1) infinite}.l4{animation:l4 11s infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect x="2" y="2" width="896" height="466" rx="20" fill="#fff6e8" stroke="#1f1a2e" stroke-width="3"/>
+<text x="34" y="52" class="t">The RAM wall</text>
+<text x="34" y="80" class="s soft">1 billion sentences as vectors. Search engines keep them in fast memory (RAM). How much do they need?</text>
+<line x1="236.9" x2="236.9" y1="132" y2="412" stroke="#1f1a2e" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="242.9" y="128" class="xs mono">← laptop: 16 GB</text>
+<line x1="264.7" x2="264.7" y1="112" y2="412" stroke="#1f1a2e" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="270.7" y="108" class="xs mono">← one big GPU: 80 GB</text>
+<text x="34" y="172" style="font-size:16px;font-weight:700">Flat FP32</text>
+<text x="34" y="190" class="xs mono soft">1,536 B/vector</text>
+<rect x="230" y="150" width="620" height="32" rx="8" fill="#ffecd2" stroke="#1f1a2e" stroke-width="2"/>
+<rect class="g0" x="230" y="150" width="620.0" height="32" rx="8" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="2"/>
+<text class="l0 mono" x="242.0" y="172" style="font-size:15px;font-weight:700">1.40 TB · needs 20 GPUs</text>
+<text x="34" y="224" style="font-size:16px;font-weight:700">Scalar INT8</text>
+<text x="34" y="242" class="xs mono soft">384 B/vector</text>
+<rect x="230" y="202" width="620" height="32" rx="8" fill="#ffecd2" stroke="#1f1a2e" stroke-width="2"/>
+<rect class="g1" x="230" y="202" width="155.0" height="32" rx="8" fill="#e8a500" stroke="#1f1a2e" stroke-width="2"/>
+<text class="l1 mono" x="395.0" y="224" style="font-size:15px;font-weight:700">358 GB · needs 5 GPUs</text>
+<text x="34" y="276" style="font-size:16px;font-weight:700">TurboQuant 2-bit</text>
+<text x="34" y="294" class="xs mono soft">96 B/vector</text>
+<rect x="230" y="254" width="620" height="32" rx="8" fill="#ffecd2" stroke="#1f1a2e" stroke-width="2"/>
+<rect class="g2" x="230" y="254" width="38.8" height="32" rx="8" fill="#6cc93a" stroke="#1f1a2e" stroke-width="2"/>
+<text class="l2 mono" x="278.8" y="276" style="font-size:15px;font-weight:700">89 GB · needs 2 GPUs</text>
+<text x="34" y="328" style="font-size:16px;font-weight:700">Product quant.</text>
+<text x="34" y="346" class="xs mono soft">48 B/vector</text>
+<rect x="230" y="306" width="620" height="32" rx="8" fill="#ffecd2" stroke="#1f1a2e" stroke-width="2"/>
+<rect class="g3" x="230" y="306" width="19.4" height="32" rx="8" fill="#8c6bff" stroke="#1f1a2e" stroke-width="2"/>
+<text class="l3 mono" x="259.4" y="328" style="font-size:15px;font-weight:700">45 GB · fits on one GPU ✓</text>
+<text x="34" y="380" style="font-size:16px;font-weight:700">Binary</text>
+<text x="34" y="398" class="xs mono soft">48 B/vector</text>
+<rect x="230" y="358" width="620" height="32" rx="8" fill="#ffecd2" stroke="#1f1a2e" stroke-width="2"/>
+<rect class="g4" x="230" y="358" width="19.4" height="32" rx="8" fill="#19a688" stroke="#1f1a2e" stroke-width="2"/>
+<text class="l4 mono" x="259.4" y="380" style="font-size:15px;font-weight:700">45 GB · fits on one GPU ✓</text>
+<text x="34" y="446" class="xs soft">Vectors only (384 numbers each). Real systems add index links, IDs and metadata, so the true bill is higher.</text>
+</svg>

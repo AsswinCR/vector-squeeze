@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f1a2e} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} .soft{fill:#5d5670} .t{font-size:26px;font-weight:800} .s{font-size:15px} .xs{font-size:12.5px}
+@keyframes q0{0%,5.0%{transform:scaleX(1);fill:#ff6b3d}15.0%,92%{transform:scaleX(1.0000);fill:#ff6b3d}97%,100%{transform:scaleX(1);fill:#ff6b3d}}@keyframes r0{0%,15.0%{opacity:0}18.0%,92%{opacity:1}96%,100%{opacity:0}}.q0{transform-box:fill-box;transform-origin:left;animation:q0 10s cubic-bezier(.3,1.3,.6,1) infinite}.r0{animation:r0 10s infinite}
+@keyframes q1{0%,9.5%{transform:scaleX(1);fill:#ff6b3d}19.5%,92%{transform:scaleX(0.2500);fill:#e8a500}97%,100%{transform:scaleX(1);fill:#ff6b3d}}@keyframes r1{0%,19.5%{opacity:0}22.5%,92%{opacity:1}96%,100%{opacity:0}}.q1{transform-box:fill-box;transform-origin:left;animation:q1 10s cubic-bezier(.3,1.3,.6,1) infinite}.r1{animation:r1 10s infinite}
+@keyframes q2{0%,14.0%{transform:scaleX(1);fill:#ff6b3d}24.0%,92%{transform:scaleX(0.1250);fill:#6cc93a}97%,100%{transform:scaleX(1);fill:#ff6b3d}}@keyframes r2{0%,24.0%{opacity:0}27.0%,92%{opacity:1}96%,100%{opacity:0}}.q2{transform-box:fill-box;transform-origin:left;animation:q2 10s cubic-bezier(.3,1.3,.6,1) infinite}.r2{animation:r2 10s infinite}
+@keyframes q3{0%,18.5%{transform:scaleX(1);fill:#ff6b3d}28.5%,92%{transform:scaleX(0.0625);fill:#6cc93a}97%,100%{transform:scaleX(1);fill:#ff6b3d}}@keyframes r3{0%,28.5%{opacity:0}31.5%,92%{opacity:1}96%,100%{opacity:0}}.q3{transform-box:fill-box;transform-origin:left;animation:q3 10s cubic-bezier(.3,1.3,.6,1) infinite}.r3{animation:r3 10s infinite}
+@keyframes q4{0%,23.0%{transform:scaleX(1);fill:#ff6b3d}33.0%,92%{transform:scaleX(0.0312);fill:#8c6bff}97%,100%{transform:scaleX(1);fill:#ff6b3d}}@keyframes r4{0%,33.0%{opacity:0}36.0%,92%{opacity:1}96%,100%{opacity:0}}.q4{transform-box:fill-box;transform-origin:left;animation:q4 10s cubic-bezier(.3,1.3,.6,1) infinite}.r4{animation:r4 10s infinite}
+@keyframes q5{0%,27.5%{transform:scaleX(1);fill:#ff6b3d}37.5%,92%{transform:scaleX(0.0312);fill:#6cc93a}97%,100%{transform:scaleX(1);fill:#ff6b3d}}@keyframes r5{0%,37.5%{opacity:0}40.5%,92%{opacity:1}96%,100%{opacity:0}}.q5{transform-box:fill-box;transform-origin:left;animation:q5 10s cubic-bezier(.3,1.3,.6,1) infinite}.r5{animation:r5 10s infinite}
+@keyframes q6{0%,32.0%{transform:scaleX(1);fill:#ff6b3d}42.0%,92%{transform:scaleX(0.0312);fill:#19a688}97%,100%{transform:scaleX(1);fill:#ff6b3d}}@keyframes r6{0%,42.0%{opacity:0}45.0%,92%{opacity:1}96%,100%{opacity:0}}.q6{transform-box:fill-box;transform-origin:left;animation:q6 10s cubic-bezier(.3,1.3,.6,1) infinite}.r6{animation:r6 10s infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect x="2" y="2" width="896" height="516" rx="20" fill="#fff6e8" stroke="#1f1a2e" stroke-width="3"/>
+<text x="34" y="52" class="t">Squeeze one vector, see what it costs</text>
+<text x="34" y="80" class="s soft">Bytes to store one 384-number vector, and recall@10 (how many true top-10 results survive), measured in the app.</text>
+<text x="250" y="112" class="xs mono soft">BYTES PER VECTOR</text><text x="866" y="112" text-anchor="end" class="xs mono soft">RECALL@10</text>
+<text x="34" y="148" style="font-size:16px;font-weight:700">Flat FP32</text><text x="34" y="166" class="xs soft">exact answer key</text>
+<rect class="q0" x="250" y="128" width="370" height="30" rx="7" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="2"/>
+<text class="r0 mono" x="630.0" y="149" style="font-size:15px;font-weight:700">1,536 B</text>
+<rect x="700" y="134" width="80" height="18" rx="9" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="r0" x="700" y="134" width="80.0" height="18" rx="9" fill="#ff6b3d" stroke="#1f1a2e" stroke-width="1.5"/>
+<text class="r0 mono" x="866" y="148" text-anchor="end" style="font-size:14px;font-weight:700">100%</text>
+<text x="34" y="200" style="font-size:16px;font-weight:700">Scalar INT8</text><text x="34" y="218" class="xs soft">4× smaller</text>
+<rect class="q1" x="250" y="180" width="370" height="30" rx="7" fill="#e8a500" stroke="#1f1a2e" stroke-width="2"/>
+<text class="r1 mono" x="352.5" y="201" style="font-size:15px;font-weight:700">384 B</text>
+<rect x="700" y="186" width="80" height="18" rx="9" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="r1" x="700" y="186" width="79.8" height="18" rx="9" fill="#e8a500" stroke="#1f1a2e" stroke-width="1.5"/>
+<text class="r1 mono" x="866" y="200" text-anchor="end" style="font-size:14px;font-weight:700">99.7%</text>
+<text x="34" y="252" style="font-size:16px;font-weight:700">TurboQuant 4-bit</text><text x="34" y="270" class="xs soft">8× · no training</text>
+<rect class="q2" x="250" y="232" width="370" height="30" rx="7" fill="#6cc93a" stroke="#1f1a2e" stroke-width="2"/>
+<text class="r2 mono" x="306.2" y="253" style="font-size:15px;font-weight:700">192 B</text>
+<rect x="700" y="238" width="80" height="18" rx="9" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="r2" x="700" y="238" width="78.5" height="18" rx="9" fill="#6cc93a" stroke="#1f1a2e" stroke-width="1.5"/>
+<text class="r2 mono" x="866" y="252" text-anchor="end" style="font-size:14px;font-weight:700">98.1%</text>
+<text x="34" y="304" style="font-size:16px;font-weight:700">TurboQuant 2-bit</text><text x="34" y="322" class="xs soft">16× · no training</text>
+<rect class="q3" x="250" y="284" width="370" height="30" rx="7" fill="#6cc93a" stroke="#1f1a2e" stroke-width="2"/>
+<text class="r3 mono" x="283.1" y="305" style="font-size:15px;font-weight:700">96 B</text>
+<rect x="700" y="290" width="80" height="18" rx="9" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="r3" x="700" y="290" width="74.8" height="18" rx="9" fill="#6cc93a" stroke="#1f1a2e" stroke-width="1.5"/>
+<text class="r3 mono" x="866" y="304" text-anchor="end" style="font-size:14px;font-weight:700">93.5%</text>
+<text x="34" y="356" style="font-size:16px;font-weight:700">Product quant.</text><text x="34" y="374" class="xs soft">32× · trained codebook</text>
+<rect class="q4" x="250" y="336" width="370" height="30" rx="7" fill="#8c6bff" stroke="#1f1a2e" stroke-width="2"/>
+<text class="r4 mono" x="271.6" y="357" style="font-size:15px;font-weight:700">48 B</text>
+<rect x="700" y="342" width="80" height="18" rx="9" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="r4" x="700" y="342" width="73.0" height="18" rx="9" fill="#8c6bff" stroke="#1f1a2e" stroke-width="1.5"/>
+<text class="r4 mono" x="866" y="356" text-anchor="end" style="font-size:14px;font-weight:700">91.3%</text>
+<text x="34" y="408" style="font-size:16px;font-weight:700">TurboQuant 1-bit</text><text x="34" y="426" class="xs soft">32× · no training</text>
+<rect class="q5" x="250" y="388" width="370" height="30" rx="7" fill="#6cc93a" stroke="#1f1a2e" stroke-width="2"/>
+<text class="r5 mono" x="271.6" y="409" style="font-size:15px;font-weight:700">48 B</text>
+<rect x="700" y="394" width="80" height="18" rx="9" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="r5" x="700" y="394" width="70.7" height="18" rx="9" fill="#6cc93a" stroke="#1f1a2e" stroke-width="1.5"/>
+<text class="r5 mono" x="866" y="408" text-anchor="end" style="font-size:14px;font-weight:700">88.4%</text>
+<text x="34" y="460" style="font-size:16px;font-weight:700">Binary</text><text x="34" y="478" class="xs soft">32× · signs only</text>
+<rect class="q6" x="250" y="440" width="370" height="30" rx="7" fill="#19a688" stroke="#1f1a2e" stroke-width="2"/>
+<text class="r6 mono" x="271.6" y="461" style="font-size:15px;font-weight:700">48 B</text>
+<rect x="700" y="446" width="80" height="18" rx="9" fill="#fffdf8" stroke="#1f1a2e" stroke-width="1.5"/>
+<rect class="r6" x="700" y="446" width="67.8" height="18" rx="9" fill="#19a688" stroke="#1f1a2e" stroke-width="1.5"/>
+<text class="r6 mono" x="866" y="460" text-anchor="end" style="font-size:14px;font-weight:700">84.8%</text>
+<text x="34" y="500" class="xs soft">Average over 100 library queries, rescoring off. With rescoring (re-check the top 40 with the originals) INT8 and PQ reach 100%, Binary 99.6%.</text>
+</svg>
