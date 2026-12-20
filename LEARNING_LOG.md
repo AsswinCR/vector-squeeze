@@ -15,3 +15,19 @@
 **Problems solved**
 - The browser and the build script must use *exactly* the same model settings, or a typed query would live in a slightly different "meaning space" from the dataset. Both now read one shared config file (`src/lib/model-config.ts`: model id, 8-bit weights, 384 dims).
 - Filling templates in a fixed order got stuck on topics with few word choices. Picking templates at random fixed it.
+
+## 2026-12-20 · Stage 1: Text → vector
+
+**Built**
+- The AI model runs in a **web worker** (a background thread), so typing and animations never freeze while it thinks.
+- A download progress bar for the ~23 MB model, and a clear error box with a **Try again** button if it fails.
+- `BarField`: 384 bars in rows (48 per row on desktop, 24 on phones). Bars grow up for positive numbers and down for negative ones, in a staggered wave. Click a bar or use the arrow keys to read its exact value.
+- A "closest library sentence" line, as proof that the numbers really capture meaning.
+
+**Concept**
+- One number on its own means nothing. Meaning lives in the *pattern* across all 384 numbers. "My cat sleeps on the warm laptop" lands closest to "Kitten naps all afternoon on the warm laptop" (similarity 0.78), even though few words match exactly.
+- "The rocket launched at dawn" has no space-launch sentence in the library, so it lands on "The surprise party lasted until sunrise" (0.45). The model connected *dawn* and *sunrise*. A low score is a useful signal: nothing truly similar exists.
+
+**Problems solved**
+- One trick drives every bar: a CSS `scaleY()` whose origin is the center line. A negative scale flips the bar downward, so a bar can animate smoothly from positive to negative without changing which element it is.
+- 384 separate Tab stops would be miserable for keyboard users. The whole field is one focusable listbox, and the arrow keys move a highlighted bar (`aria-activedescendant`).

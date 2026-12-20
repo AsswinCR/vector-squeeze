@@ -309,7 +309,8 @@ for (const t of topics) {
   let tries = 0;
   while (seen.size < PER_TOPIC && tries++ < 5000) {
     const tpl = pick(t.templates);
-    const text = tpl.replace(/\{(\w+)\}/g, (_, k) => pick(t.slots[k]));
+    const raw = tpl.replace(/\{(\w+)\}/g, (_, k) => pick(t.slots[k]));
+    const text = raw[0].toUpperCase() + raw.slice(1);
     if (!seen.has(text)) {
       seen.add(text);
       out.push({ text, topic: t.name });

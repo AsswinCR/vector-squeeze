@@ -1,0 +1,59 @@
+.barfield {
+  --cols: 48;
+  --row-h: 66px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 4px 2px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .barfield { --cols: 24; --row-h: 46px; gap: 3px 2px; padding: 8px; }
+}
+
+.bar {
+  position: relative;
+  height: var(--row-h);
+  /* center line */
+  background: linear-gradient(var(--ink-soft), var(--ink-soft)) center / 100% 1px no-repeat;
+  border-radius: 2px;
+}
+
+/* Every 8 bars: a slightly bigger gap, hinting at the PQ "pieces" later on */
+.bar:nth-child(8n) { margin-right: 3px; }
+
+.bar .fill,
+.bar .ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 50%;
+  transform-origin: bottom; /* the center line; negative scale flips it downward */
+  border-radius: 3px 3px 0 0;
+}
+
+.bar .fill {
+  transition:
+    transform 520ms var(--ease-bounce) calc(var(--i) * 2.2ms),
+    background-color 300ms ease;
+}
+
+.bar .ghost {
+  border: 1.5px dashed var(--ink-soft);
+  opacity: 0.6;
+  z-index: 1;
+  transition: transform 300ms ease;
+}
+
+.bar:hover .fill { filter: brightness(1.15); }
+
+.bar.sel {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}

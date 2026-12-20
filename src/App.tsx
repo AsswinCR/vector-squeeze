@@ -1,23 +1,64 @@
 import { useEffect, useState } from 'react';
 import { loadDataset, type Dataset } from './lib/data';
+import { loadModel } from './lib/embedder';
+import { TextToVector, type Current } from './screens/TextToVector';
+import './App.css';
+
+const STEPS = [
+  { id: 'text', n: 1, label: 'Text → vector' },
+  { id: 'squeeze', n: 2, label: 'Squeeze it' },
+  { id: 'race', n: 3, label: 'Search race' },
+  { id: 'scale', n: 4, label: 'Scale it up' },
+];
 
 export default function App() {
   const [data, setData] = useState<Dataset | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [current, setCurrent] = useState<Current | null>(null);
 
   useEffect(() => {
-    loadDataset().then(setData, (e) => setError(String(e.message ?? e)));
+    loadModel();
+    loadDataset().then(setData, (e: Error) => setDataError(e.message));
   }, []);
 
   return (
-    <main style={{ maxWidth: 720, margin: '0 auto', padding: '64px 20px' }}>
-      <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', fontWeight: 800 }}>Vector Squeeze</h1>
-      <p style={{ marginTop: 12, color: 'var(--ink-soft)' }}>
-        Under construction. Screens arrive one at a time.
-      </p>
-      <p className="mono" style={{ marginTop: 24 }} role="status">
-        {error ? `⚠️ ${error}` : data ? `✅ ${data.count} sentences × 384 numbers loaded` : 'Loading dataset…'}
-      </p>
-    </main>
+    <>
+      <a className="skip" href="#text">Skip to the first screen</a>
+      <header className="hero">
+        <h1 className="logo" aria-label="Vector Squeeze">
+          <span className="logo-a">Vector</span>
+          <span className="logo-b">Squeeze</span>
+        </h1>
+        <p className="tagline">
+          Every sentence an AI searches is a list of numbers. Let's see how small we can squeeze it,
+          and what we lose.
+        </p>
+        <nav aria-label="Screens">
+          <ol className="steps">
+            {STEPS.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`}>
+                  <span className="step-n">{s.n}</span> {s.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </header>
+
+      <main>
+        {dataError && (
+          <div className="status status-error" role="alert">
+            <strong>Couldn't load the sentence library.</strong> <p>{dataError}</p>
+          </div>
+        )}
+        <TextToVector data={data} current={current} onChange={setCurrent} />
+      </main>
+
+      <footer className="foot">
+        Made for learning. Everything runs in your browser, nothing is sent anywhere.{' '}
+        <a href="https://github.com/AsswinCR/vector-squeeze">Source on GitHub</a>
+      </footer>
+    </>
   );
 }
