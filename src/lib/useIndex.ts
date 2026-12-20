@@ -14,7 +14,6 @@ export function useIndex(data: Dataset | null): IndexState {
   const [s, setS] = useState<IndexState>({ state: 'waiting' });
   useEffect(() => {
     if (!data) return;
-    setS({ state: 'building' });
     const w = new Worker(new URL('../quant/index.worker.ts', import.meta.url), { type: 'module' });
     w.onmessage = (e) => {
       if (e.data.type === 'done') setS({ state: 'ready', index: e.data.index, ms: e.data.ms });
@@ -26,5 +25,6 @@ export function useIndex(data: Dataset | null): IndexState {
     w.postMessage({ vectors: data.vectors.slice(), count: data.count, dim: DIM, pq: data.pqCentroids?.slice() });
     return () => w.terminate();
   }, [data]);
-  return s;
+  // Once data exists but the worker hasn't answered yet, we are building.
+  return data && s.state === 'waiting' ? { state: 'building' } : s;
 }

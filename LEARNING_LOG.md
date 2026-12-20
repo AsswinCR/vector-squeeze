@@ -45,7 +45,7 @@
 - Index building (about 2 s of k-means) runs in a web worker, so the page never freezes.
 
 **Concept**
-- **INT8** keeps 99.99% similarity at 4× smaller: the 256 levels are finer than the differences that matter.
+- **INT8** keeps over 99.99% similarity at 4× smaller: the 256 levels are finer than the differences that matter.
 - **Binary** throws away every number's size and keeps only its direction (+ or −). It's 32× smaller, and similarity drops to about 80%.
 - **PQ** is also 32× smaller but keeps more shape, because each piece of 8 numbers is matched as a *pattern*, not number by number.
 - **Lesson:** PQ fidelity is 93% on library sentences but about 86% on new sentences I typed. The codebook was *learned from the library*, so it fits that data best. With 1,028 vectors and 256 patterns per piece, there are only ~4 examples per pattern. Real systems train on many more vectors.
@@ -88,3 +88,18 @@
 **Problems solved**
 - A linear slider from 1K to 1B would spend 99.9% of its length above 1 million. A log scale gives each ×10 the same distance, rounded to friendly numbers (2 significant digits).
 - Accessibility checks: 32 interactive controls, all with accessible names; the headings go h1 → h2 per screen → h3 per lane; the slider announces "10 million vectors" rather than a raw position; no sideways overflow at 375px.
+
+## 2026-12-20 · Stage 5: README, screenshots, final checks
+
+**Built**
+- A README covering what the app is, the live link, screenshots of every screen (light, plus mobile dark), how to run it, how each method works (with the scoring shortcuts) and what I learned.
+- The screenshots were taken by driving Chrome in the background (puppeteer-core) against the local dev server, so they show real, live-computed numbers.
+
+**Final checks**
+- A clean build from scratch (generated data deleted first) regenerates the embeddings and codebook, then builds. 33 tests in 6 files pass, and the linter reports nothing.
+- In the browser: Screen 1 embeds and finds the nearest sentence; Screen 2 shows all four modes, 48 PQ tiles and the inspector; Screen 3 shows recall with rescoring off (INT8 99.7%, Binary 84.8%, PQ 91.3%) and on (100% / 99.6% / 100%); Screen 4's slider works from 1K to 1B.
+
+**Problems solved**
+- The first screenshots captured the top of the page instead of each section. Element positions were measured relative to the visible window after scrolling, but the crop expects page coordinates. Adding the scroll offset fixed it.
+- The linter flagged two places that reset React state inside an effect. Results are now derived instead: the index status reads "building" whenever data exists but the worker hasn't answered, and the benchmark result is tagged with the settings it was computed for, so a stale number is never shown.
+- The README originally said Node 20+, but Vitest needs Node 22.12+. It now says so.

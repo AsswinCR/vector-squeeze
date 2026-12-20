@@ -187,11 +187,11 @@ export function SearchRace({ data, idx }: Props) {
  * the page never freezes. Exact results are the answer key.
  */
 function useAverageRecall(index: QuantIndex | null, rescore: boolean) {
-  const [res, setRes] = useState<Record<Mode, number> | null>(null);
+  // Tagged with the settings it was computed for, so stale results are never shown.
+  const [res, setRes] = useState<{ index: QuantIndex; rescore: boolean; value: Record<Mode, number> } | null>(null);
   useEffect(() => {
     if (!index) return;
     let cancelled = false;
-    setRes(null);
     const ids = Array.from({ length: BENCH_QUERIES }, (_, i) => Math.floor((i * index.count) / BENCH_QUERIES));
     const sums: Record<Mode, number> = { fp32: 0, int8: 0, binary: 0, pq: 0 };
     let i = 0;
@@ -204,12 +204,12 @@ function useAverageRecall(index: QuantIndex | null, rescore: boolean) {
         for (const m of MODES) sums[m] += recallAtK(search(q, m, index!, { k: K, rescore, candidates: CANDIDATES }), truth);
       }
       if (i < ids.length) setTimeout(chunk, 0);
-      else setRes({ fp32: 1, int8: sums.int8 / ids.length, binary: sums.binary / ids.length, pq: sums.pq / ids.length });
+      else setRes({ index: index!, rescore, value: { fp32: 1, int8: sums.int8 / ids.length, binary: sums.binary / ids.length, pq: sums.pq / ids.length } });
     }
     chunk();
     return () => {
       cancelled = true;
     };
   }, [index, rescore]);
-  return res;
+  return res && res.index === index && res.rescore === rescore ? res.value : null;
 }
