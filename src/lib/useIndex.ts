@@ -23,7 +23,7 @@ export function useIndex(data: Dataset | null): IndexState {
     };
     w.onerror = (e) => setS({ state: 'error', message: e.message });
     // Copy, so the dataset stays usable on this thread.
-    w.postMessage({ vectors: data.vectors.slice(), count: data.count, dim: DIM });
+    w.postMessage({ vectors: data.vectors.slice(), count: data.count, dim: DIM, pq: data.pqCentroids?.slice() });
     return () => w.terminate();
   }, [data]);
   return s;

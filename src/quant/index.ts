@@ -15,12 +15,19 @@ export type QuantIndex = {
   pq: { codebook: PQCodebook; codes: Uint8Array };
 };
 
-export function buildIndex(vectors: Float32Array, count: number, dim: number): QuantIndex {
+/**
+ * `pqCentroids`: a codebook trained ahead of time (at build time). If it is
+ * missing, the codebook is trained here instead (slower, same result).
+ */
+export function buildIndex(vectors: Float32Array, count: number, dim: number, pqCentroids?: Float32Array): QuantIndex {
   const params = fitInt8(vectors, count, dim);
   const int8Codes = new Uint8Array(count * dim);
   const binBytes = Math.ceil(dim / 8);
   const binCodes = new Uint8Array(count * binBytes);
-  const codebook = trainPQ(vectors, count, dim, { M: PQ_M, K: PQ_K });
+  const codebook: PQCodebook =
+    pqCentroids && pqCentroids.length === PQ_M * PQ_K * (dim / PQ_M)
+      ? { M: PQ_M, K: PQ_K, dsub: dim / PQ_M, centroids: pqCentroids }
+      : trainPQ(vectors, count, dim, { M: PQ_M, K: PQ_K });
   const pqCodes = new Uint8Array(count * PQ_M);
 
   for (let n = 0; n < count; n++) {

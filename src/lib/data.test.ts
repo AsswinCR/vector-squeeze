@@ -7,7 +7,7 @@ describe('dataset', () => {
   const sentences = JSON.parse(readFileSync('public/data/sentences.json', 'utf8'));
   const buf = readFileSync('public/data/embeddings.bin');
   const vectors = new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
-  const data = { sentences, vectors, count: sentences.length };
+  const data = { sentences, vectors, count: sentences.length, pqCentroids: null };
 
   it('has about 1,000 sentences with one 384-number vector each', () => {
     expect(data.count).toBeGreaterThanOrEqual(1000);

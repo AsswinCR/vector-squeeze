@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "sentences": "tsx scripts/make-sentences.ts",
-    "embed": "tsx scripts/embed.ts",
+    "embed": "tsx scripts/embed.ts && tsx scripts/train-pq.ts",
     "predev": "npm run embed",
     "dev": "vite",
     "build": "npm run embed && tsc -b && vite build",

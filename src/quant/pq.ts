@@ -88,8 +88,29 @@ export function trainPQ(
     }
 
     for (let it = 0; it < iterations; it++) {
-      // (a) assign each piece to its nearest pattern
-      for (let n = 0; n < count; n++) assign[n] = nearestCentroid(vectors, n * dim + off, cb, m);
+      // (a) assign each piece to its nearest pattern.
+      // This is the hot loop (count × K × dsub per piece position), so it is
+      // written out by hand over typed arrays instead of calling helpers.
+      const C = cb.centroids;
+      const cBase = m * k * dsub;
+      for (let n = 0; n < count; n++) {
+        const vOff = n * dim + off;
+        let best = 0;
+        let bestD = Infinity;
+        for (let c = 0; c < k; c++) {
+          const cOff = cBase + c * dsub;
+          let d = 0;
+          for (let i = 0; i < dsub; i++) {
+            const diff = vectors[vOff + i] - C[cOff + i];
+            d += diff * diff;
+          }
+          if (d < bestD) {
+            bestD = d;
+            best = c;
+          }
+        }
+        assign[n] = best;
+      }
       // (b) move each pattern to the mean of its pieces
       sums.fill(0);
       sizes.fill(0);

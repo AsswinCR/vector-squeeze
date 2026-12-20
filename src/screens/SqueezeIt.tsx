@@ -49,7 +49,7 @@ export function SqueezeIt({ current, idx }: Props) {
 
       {!current && <p className="status">Type a sentence in step 1 first.</p>}
       {idx.state === 'building' && (
-        <p className="status" role="status">Training the PQ codebook (k-means on our library)…</p>
+        <p className="status" role="status">Squeezing the library four ways…</p>
       )}
       {idx.state === 'error' && (
         <div className="status status-error" role="alert">Couldn’t build the compressed indexes: {idx.message}</div>
