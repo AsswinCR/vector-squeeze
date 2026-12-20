@@ -3,6 +3,7 @@ import { loadDataset, type Dataset } from './lib/data';
 import { loadModel } from './lib/embedder';
 import { TextToVector, type Current } from './screens/TextToVector';
 import { SqueezeIt } from './screens/SqueezeIt';
+import { SearchRace } from './screens/SearchRace';
 import { useIndex } from './lib/useIndex';
 import './App.css';
 
@@ -57,6 +58,7 @@ export default function App() {
         )}
         <TextToVector data={data} current={current} onChange={setCurrent} />
         <SqueezeIt current={current} idx={idx} />
+        <SearchRace data={data} idx={idx} />
       </main>
 
       <footer className="foot">

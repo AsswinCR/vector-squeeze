@@ -54,3 +54,21 @@
 - Scoring without decoding: for INT8, `q·restored = Σq·min + Σ(q·step)·code`, so the first sum is computed once per query. For PQ, a 48×256 table of partial dot products turns each vector's score into 48 lookups. The tests check that both shortcuts match a decoded dot product exactly.
 - The flip animation used to finish before you scrolled down to it. It now starts when the tiles come into view (IntersectionObserver), and there's a Replay button.
 - **Fixed after deploy:** training the codebook in the browser took about 2 s on my laptop in Node, but **8.6 s in Chrome on the live site**, with "Squeezing…" stuck on screen the whole time. The codebook only depends on the library, which never changes, so it is now trained once at build time (`scripts/train-pq.ts`, the same tested `trainPQ()`) and shipped as a 384 KB file, like the embeddings. The browser only *encodes*, which is about 50× less work. If the file is missing, the app falls back to training it in the browser.
+
+## 2026-12-20 · Stage 3: Search race
+
+**Built**
+- `src/quant/search.ts`: `scoreAll` (one score per library vector, using only the compressed data), `search` (top-k with optional rescoring), `recallAtK` and `averageRecall`, plus 4 tests.
+- The Search race screen: one query searched in all four copies side by side. Each lane shows recall@10 against exact Flat search and the memory for all 1,028 vectors (codebook and tables included). Results that Flat didn't rank in its top 10 get a striped red highlight. A rescoring on/off switch.
+- A live benchmark that averages recall@10 over 100 library sentences used as queries. It runs in small chunks so the page stays smooth.
+- On phones, the lanes become a sideways swipe.
+
+**Concept**
+- **Recall@10** = how many of the true top 10 a method also found. Flat FP32 is the answer key.
+- Measured live (100 queries, no rescoring): INT8 99.7%, PQ 91.3%, Binary 84.8%.
+- **Rescoring** fixes almost all of it: grab the top 40 by compressed score, then re-rank those 40 with the original vectors. INT8 and PQ reach 100% and Binary about 99.5%. The catch is that the originals must still live somewhere. Real systems keep them on cheap disk and only read the 40 they need.
+- For "bad weather ruined our plans", Binary found only 5/10 and pulled in "Bring boots, the forecast says showers". It's close in meaning, but Flat ranked other sentences higher. Compression blurs fine differences between near neighbors.
+
+**Problems solved**
+- Four lanes squeezed into a 1,060px column wrapped every sentence onto three lines. The lane grid now breaks out of the column on wide screens (up to 1,320px), drops to 2 columns on tablets and becomes a scroll-snap carousel on phones.
+- Lane headers had different heights (PQ mentions its codebook), so result rows didn't line up across lanes. Each lane now has a fixed-height note line.
