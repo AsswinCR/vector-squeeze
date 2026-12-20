@@ -31,3 +31,25 @@
 **Problems solved**
 - One trick drives every bar: a CSS `scaleY()` whose origin is the center line. A negative scale flips the bar downward, so a bar can animate smoothly from positive to negative without changing which element it is.
 - 384 separate Tab stops would be miserable for keyboard users. The whole field is one focusable listbox, and the arrow keys move a highlighted bar (`aria-activedescendant`).
+
+## 2026-12-20 · Stage 2: Squeeze it
+
+**Built**
+- `src/quant/`: small, commented functions for each method, with 20 unit tests in this stage (26 in total):
+  - `int8.ts`: learn each dimension's min/max, snap values to 256 levels, restore, and score queries directly on the bytes.
+  - `binary.ts`: pack signs into bits, restore as ±1/√384, and compare with Hamming distance (count the differing bits).
+  - `pq.ts`: k-means codebook training (48 pieces × 256 patterns), encode, decode, and fast "lookup table" scoring.
+  - `memory.ts`: bytes per vector plus the one-time tables (INT8's min/step table, PQ's 384 KB codebook).
+- The Squeeze screen: four mode tiles with a "byte jar" each. Bars morph to their restored values over dashed outlines of the originals. Live stats show size, similarity to the original and average error. An inspector shows before → stored → restored for any bar.
+- The PQ animation: 48 tiles hop and flip from the real piece to the closest codebook pattern and its ID. Arrow keys move between tiles.
+- Index building (about 2 s of k-means) runs in a web worker, so the page never freezes.
+
+**Concept**
+- **INT8** keeps 99.99% similarity at 4× smaller: the 256 levels are finer than the differences that matter.
+- **Binary** throws away every number's size and keeps only its direction (+ or −). It's 32× smaller, and similarity drops to about 80%.
+- **PQ** is also 32× smaller but keeps more shape, because each piece of 8 numbers is matched as a *pattern*, not number by number.
+- **Lesson:** PQ fidelity is 93% on library sentences but about 86% on new sentences I typed. The codebook was *learned from the library*, so it fits that data best. With 1,028 vectors and 256 patterns per piece, there are only ~4 examples per pattern. Real systems train on many more vectors.
+
+**Problems solved**
+- Scoring without decoding: for INT8, `q·restored = Σq·min + Σ(q·step)·code`, so the first sum is computed once per query. For PQ, a 48×256 table of partial dot products turns each vector's score into 48 lookups. The tests check that both shortcuts match a decoded dot product exactly.
+- The flip animation used to finish before you scrolled down to it. It now starts when the tiles come into view (IntersectionObserver), and there's a Replay button.

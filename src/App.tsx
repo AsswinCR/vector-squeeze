@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { loadDataset, type Dataset } from './lib/data';
 import { loadModel } from './lib/embedder';
 import { TextToVector, type Current } from './screens/TextToVector';
+import { SqueezeIt } from './screens/SqueezeIt';
+import { useIndex } from './lib/useIndex';
 import './App.css';
 
 const STEPS = [
@@ -15,6 +17,7 @@ export default function App() {
   const [data, setData] = useState<Dataset | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
   const [current, setCurrent] = useState<Current | null>(null);
+  const idx = useIndex(data);
 
   useEffect(() => {
     loadModel();
@@ -53,6 +56,7 @@ export default function App() {
           </div>
         )}
         <TextToVector data={data} current={current} onChange={setCurrent} />
+        <SqueezeIt current={current} idx={idx} />
       </main>
 
       <footer className="foot">
